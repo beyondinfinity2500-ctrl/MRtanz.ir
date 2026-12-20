@@ -11,6 +11,18 @@ interface JokePageProps {
   params: Promise<{ slug: string }>;
 }
 
+function renderJokeLinks(text: string) {
+  return text.split(/(مترو|پول)/g).map((part, index) => {
+    if (part === "مترو") {
+      return <a key={index} href="https://gp3.ir/city/tehran/" className="font-semibold text-accent-primary underline decoration-dotted underline-offset-4 hover:opacity-80">مترو</a>;
+    }
+    if (part === "پول") {
+      return <a key={index} href="https://gp3.ir/tools/market/" className="font-semibold text-accent-primary underline decoration-dotted underline-offset-4 hover:opacity-80">پول</a>;
+    }
+    return part;
+  });
+}
+
 export function generateStaticParams() {
   return [
     ...jokeCollections.map(({ slug }) => ({ slug })),
@@ -77,7 +89,7 @@ export default async function JokePage({ params }: JokePageProps) {
           {collection.jokes.map((joke, index) => (
             <article key={index} className="flex gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm sm:gap-5 sm:p-6">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-primary/10 text-sm font-black text-accent-primary">{index + 1}</span>
-              <div className="min-w-0"><h2 className="mb-1 text-sm font-bold text-text-secondary">{joke.title}</h2><p className="text-base leading-8 text-text-primary sm:text-lg">{joke.content}</p></div>
+              <div className="min-w-0"><h2 className="mb-1 text-sm font-bold text-text-secondary">{collection.slug === "joke-2" ? renderJokeLinks(joke.title) : joke.title}</h2><p className="text-base leading-8 text-text-primary sm:text-lg">{collection.slug === "joke-2" ? renderJokeLinks(joke.content) : joke.content}</p></div>
             </article>
           ))}
         </div>
