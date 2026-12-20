@@ -1,4 +1,38 @@
-import { activeAdvertisements } from "@/data/ads";
+"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { activeAdvertisements, type Advertisement } from "@/data/ads";
+
+const AdSelectionContext = createContext<Advertisement[]>([]);
+
+function selectRandomAdvertisements(): Advertisement[] {
+  const shuffled = [...activeAdvertisements];
+
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const randomIndex = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[i]];
+  }
+
+  return shuffled.slice(0, 2);
+}
+
+export function AdBannerProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [selectedAdvertisements, setSelectedAdvertisements] = useState<
+    Advertisement[]
+  >([]);
+
+  useEffect(() => {
+    setSelectedAdvertisements(selectRandomAdvertisements());
+  }, [pathname]);
+
+  return (
+    <AdSelectionContext.Provider value={selectedAdvertisements}>
+      {children}
+    </AdSelectionContext.Provider>
+  );
+}
 
 interface AdBannerProps {
   index?: number;
@@ -6,11 +40,12 @@ interface AdBannerProps {
 }
 
 export function AdBanner({ index = 0, className = "" }: AdBannerProps) {
-  if (activeAdvertisements.length === 0) {
+  const selectedAdvertisements = useContext(AdSelectionContext);
+  const ad = selectedAdvertisements[index];
+
+  if (!ad) {
     return null;
   }
-
-  const ad = activeAdvertisements[index % activeAdvertisements.length];
 
   return (
     <aside
