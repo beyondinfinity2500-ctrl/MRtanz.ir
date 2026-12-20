@@ -1,144 +1,85 @@
 import type { Metadata } from "next";
-import { JokeCard } from "@/components/Card";
+import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { AdBanner } from "@/components/AdBanner";
-import { jokes, getFeaturedJoke, getJokeCategories } from "@/data/jokes";
-import Link from "next/link";
+import { jokeCollections } from "@/data/joke-collections";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "آرشیو جوک",
-  description: `جوک‌های طنز کوتاه و خنده‌دار از مستر طنز — ${jokes.length} جوک گلچین‌شده`,
-  alternates: {
-    canonical: `${siteConfig.url}/jokes/`,
+  title: "جوک خنده‌دار و کوتاه | آرشیو مجموعه‌های جوک فارسی",
+  description: "مجموعه‌ای از جوک‌های کوتاه، بامزه و خانوادگی فارسی؛ هر صفحه شامل ۱۰ جوک گلچین‌شده از زندگی روزمره، خانواده و تکنولوژی در مستر طنز.",
+  alternates: { canonical: `${siteConfig.url}/jokes/` },
+  openGraph: {
+    title: "آرشیو جوک‌های خنده‌دار فارسی | مستر طنز",
+    description: "مجموعه‌های ۱۰تایی جوک کوتاه و خانوادگی برای چند دقیقه خنده و سرگرمی.",
+    type: "website",
+    url: `${siteConfig.url}/jokes/`,
   },
 };
 
 export default function JokesPage() {
-  const featured = getFeaturedJoke();
-  const categories = getJokeCategories();
+  const totalJokes = jokeCollections.reduce((total, collection) => total + collection.jokes.length, 0);
 
   return (
     <div className="container-main py-8 md:py-12">
-      {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 mb-6 text-sm">
-        <Link href="/" className="text-text-muted hover:text-accent-primary transition-colors">
-          خانه
-        </Link>
-        <svg className="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-        </svg>
-        <span className="text-text-primary text-sm font-medium">آرشیو جوک</span>
+      <nav aria-label="مسیر صفحه" className="mb-7 flex items-center gap-2 text-sm text-text-muted">
+        <Link href="/" className="hover:text-accent-primary">خانه</Link>
+        <span aria-hidden="true">‹</span>
+        <span className="font-semibold text-text-primary">جوک‌ها</span>
       </nav>
 
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary mb-3">آرشیو جوک</h1>
-        <p className="text-text-secondary text-sm sm:text-base max-w-2xl">
-          {jokes.length} جوک طنز کوتاه و خنده‌دار گلچین‌شده از مستر طنز
+      <header className="mb-8 rounded-3xl border border-border bg-gradient-to-br from-white to-amber-50 p-6 sm:p-9">
+        <span className="mb-3 inline-flex rounded-full bg-accent-primary/10 px-3 py-1 text-xs font-bold text-accent-primary">آرشیو سرگرمی مستر طنز</span>
+        <h1 className="mb-4 text-3xl font-black sm:text-4xl">جوک‌های کوتاه و خنده‌دار</h1>
+        <p className="max-w-3xl text-base leading-8 text-text-secondary">
+          گاهی یک شوخی کوتاه کافی است تا حال‌وهوای روز عوض شود. اینجا جوک‌ها را در مجموعه‌های منظم ده‌تایی می‌خوانید؛ با موضوع‌های روزمره، خانوادگی و فناوری، بدون محتوای بزرگسالانه.
         </p>
-      </div>
+        <div className="mt-5 flex flex-wrap gap-3 text-sm text-text-muted">
+          <span className="rounded-full border border-border bg-white px-3 py-1">{jokeCollections.length} مجموعه</span>
+          <span className="rounded-full border border-border bg-white px-3 py-1">{totalJokes} جوک</span>
+          <span className="rounded-full border border-border bg-white px-3 py-1">هر صفحه ۱۰ جوک</span>
+        </div>
+      </header>
 
-      {/* Featured Joke of the Day */}
-      {featured && (
-        <section className="mb-8 card p-6 sm:p-8 relative overflow-hidden">
-          <div className="absolute top-4 left-4 text-6xl sm:text-7xl text-accent-primary/10 font-extrabold select-none pointer-events-none" aria-hidden="true">
-            ؟
-          </div>
-          <div className="relative">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-accent-primary/10 text-accent-primary text-xs font-bold">
-                ✦ جوک امروز
-              </span>
-              {featured.category && (
-                <span className="text-xs text-text-muted">{featured.category}</span>
-              )}
-            </div>
-            <h2 className="text-lg sm:text-xl font-bold text-text-primary mb-3 leading-relaxed">
-              {featured.title}
-            </h2>
-            <p className="text-text-secondary text-sm sm:text-base leading-relaxed mb-4">
-              {featured.content}
-            </p>
-            <Link
-              href={`/jokes/${featured.slug}/`}
-              className="inline-flex items-center gap-2 text-sm font-medium text-accent-primary hover:text-accent-primary/80 transition-colors"
-            >
-              مشاهده کامل
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </Link>
-          </div>
-        </section>
-      )}
+      <AdBanner index={0} className="mb-7" />
 
-      {/* Category Pills */}
-      {categories.length > 1 && (
-        <div className="flex flex-wrap gap-2 mb-6">
-          {categories.map((cat) => (
-            <span
-              key={cat}
-              className="px-3 py-1.5 text-xs font-medium bg-surface-elevated text-text-secondary rounded-full border border-border"
-            >
-              {cat}
-            </span>
+      <section aria-labelledby="collections-heading">
+        <div className="mb-5 flex items-end justify-between gap-3">
+          <div>
+            <h2 id="collections-heading" className="text-xl font-extrabold sm:text-2xl">مجموعه‌های جوک</h2>
+            <p className="mt-1 text-sm text-text-muted">یک مجموعه را انتخاب کن و از اول تا آخر بخوان.</p>
+          </div>
+          <span className="text-xs text-text-muted">به‌روزرسانی تدریجی</span>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {jokeCollections.map((collection) => (
+            <article key={collection.slug} className="group flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg sm:p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-primary/10 text-lg font-black text-accent-primary">{String(collection.number).padStart(2, "0")}</span>
+                <span className="rounded-full bg-surface-elevated px-3 py-1 text-xs font-semibold text-text-secondary">{collection.category}</span>
+              </div>
+              <h3 className="mb-2 text-lg font-extrabold group-hover:text-accent-primary">{collection.title}</h3>
+              <p className="mb-5 flex-1 text-sm leading-7 text-text-secondary">{collection.description}</p>
+              <div className="flex items-center justify-between border-t border-border pt-4">
+                <span className="text-xs text-text-muted">{collection.jokes.length} جوک کوتاه</span>
+                <Link href={`/jokes/${collection.slug}/`} className="inline-flex items-center gap-2 rounded-lg bg-accent-primary px-4 py-2 text-sm font-bold text-white hover:opacity-90">
+                  خواندن مجموعه <span aria-hidden="true">←</span>
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
-      )}
+      </section>
 
-      {/* Joke Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        {jokes.slice(0, 25).map((joke) => (
-          <JokeCard key={joke.id} joke={joke} />
-        ))}
+      <AdSlot slot="JOKE_INLINE_AD" className="mx-auto my-8" />
 
-        {/* Promotional Block 1 */}
-        <AdBanner index={0} />
-
-        {jokes.slice(25, 50).map((joke) => (
-          <JokeCard key={joke.id} joke={joke} />
-        ))}
-
-        {/* Promotional Block 2 */}
-        <AdBanner index={1} />
-
-        {jokes.slice(50, 70).map((joke) => (
-          <JokeCard key={joke.id} joke={joke} />
-        ))}
-
-        {/* Promotional Block 3 */}
-        <AdBanner index={2} />
-
-        {jokes.slice(70).map((joke) => (
-          <JokeCard key={joke.id} joke={joke} />
-        ))}
-      </div>
-
-      <AdSlot slot="JOKE_INLINE_AD" className="my-8 mx-auto" />
-
-      {/* Share / Contact */}
-      <div className="mt-8 card p-4">
-        <h3 className="text-sm font-bold text-text-primary mb-3">اشتراک‌گذاری</h3>
-        <div className="flex flex-wrap gap-2">
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(`آرشیو جوک مستر طنز — ${jokes.length} جوک خنده‌دار`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium bg-green-500/10 text-green-400 rounded-lg hover:bg-green-500/20 transition-colors"
-          >
-            واتس‌اپ
-          </a>
-          <a
-            href={`https://t.me/share/url?url=${encodeURIComponent(`${siteConfig.url}/jokes/`)}&text=${encodeURIComponent("آرشیو جوک مستر طنز")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium bg-blue-500/10 text-blue-400 rounded-lg hover:bg-blue-500/20 transition-colors"
-          >
-            تلگرام
-          </a>
-        </div>
-      </div>
+      <section className="mt-8 rounded-2xl border border-border bg-surface-elevated p-5">
+        <h2 className="mb-2 text-base font-bold">جوک خوب چه ویژگی‌ای دارد؟</h2>
+        <p className="text-sm leading-7 text-text-secondary">
+          شوخی خوب به موقعیت‌های آشنا نگاه تازه‌ای می‌دهد؛ کوتاه است، نیاز به توضیح طولانی ندارد و قرار نیست برای خنداندن یک نفر، دیگری را تحقیر کند. مجموعه‌های مستر طنز با همین رویکرد انتخاب و نوشته می‌شوند.
+        </p>
+      </section>
     </div>
   );
 }
