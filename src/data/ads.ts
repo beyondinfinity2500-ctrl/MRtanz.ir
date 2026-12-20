@@ -27,6 +27,14 @@ export const advertisements: Advertisement[] = [
     active: true,
   },
   {
+    id: "gp3",
+    title: "قیمت روز ارز، رمزارز و طلا",
+    description: "مشاهده آخرین قیمت ارزهای خارجی، رمزارزها و طلا در GP3",
+    url: "https://gp3.ir/",
+    domain: "gp3.ir",
+    active: true,
+  },
+  {
     id: "newsiq",
     title: "تحلیل مالی اخبار ترند جهان",
     description: "تحلیل بازارهای مالی، اخبار اقتصادی و ترندهای جهانی",
