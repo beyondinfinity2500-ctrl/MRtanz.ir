@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { Video, Playlist, Joke, Article } from "@/data/types";
+import { Playlist, Joke, Article } from "@/data/types";
 
 interface CardProps {
   className?: string;
@@ -21,72 +19,6 @@ export function Card({ className, shadow = "md", children }: CardProps) {
       className={`card ${shadowMap[shadow]} border border-border overflow-hidden transition-shadow ${className}`}
     >
       {children}
-    </article>
-  );
-}
-
-/* Video Card - premium YouTube video card using thumbnails */
-export function VideoCard({ video, className }: { video: Video; className?: string }) {
-  const thumbnailSrc =
-    video.thumbnail || (video.youtubeId ? `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg` : "");
-
-  return (
-    <article
-      className={`card ${className || ""} group hover:shadow-md transition-shadow cursor-pointer`}
-    >
-      {video.youtubeId || video.thumbnail ? (
-        <div className="relative aspect-[16/9] overflow-hidden bg-border">
-          {thumbnailSrc ? (
-            <img
-              src={thumbnailSrc}
-              alt={video.title}
-              loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-border/50">
-              <span className="text-text-muted text-sm">تصویر موجود نیست</span>
-            </div>
-          )}
-
-          {video.youtubeId && (
-            <div className="absolute top-2 left-2 flex items-center gap-1 bg-surface/80 backdrop-blur-sm rounded-full px-2 py-1">
-              <svg className="w-4 h-4 text-accent-primary" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              تماشا کنید
-            </div>
-          )}
-
-          {video.duration && (
-            <div className="absolute bottom-2 right-2 bg-surface/80 text-xs text-text-muted px-2 py-1 rounded-bl">
-              {video.duration}
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className="relative aspect-[16/9] bg-border/50 flex items-center justify-center">
-          <span className="text-text-muted text-sm">ویدیو موجود نیست</span>
-        </div>
-      )}
-
-      <div className="p-4">
-        <h3 className="font-bold text-text-primary line-clamp-2 mb-2">{video.title}</h3>
-        {video.category && (
-          <div className="text-xs text-text-muted mb-2">
-            {video.category}
-          </div>
-        )}
-        {video.tags && video.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 text-xs">
-            {video.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="bg-border/50 text-text-muted px-1.5 py-0.5 rounded">
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
     </article>
   );
 }
