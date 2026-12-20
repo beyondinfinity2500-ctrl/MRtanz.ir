@@ -10,13 +10,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-surface/95 shadow-sm backdrop-blur-md">
       <div className="container-main flex min-h-16 sm:min-h-[76px] items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="مستر طنز، صفحه اصلی">
-          <img src="/mrtanz-logo.svg" alt="" width="48" height="48" className="h-10 w-10 sm:h-12 sm:w-12" />
-          <span className="flex flex-col leading-tight">
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-text-primary">
+        <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label="مستر طنز، صفحه اصلی">
+          <img src="/mrtanz-logo.svg" alt="" width="48" height="48" className="h-9 w-9 sm:h-12 sm:w-12" />
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="text-lg sm:text-2xl font-black tracking-tight text-text-primary">
               مستر <span className="text-accent-primary">طنز</span>
             </span>
-            <span className="mt-1 hidden text-[10px] font-medium text-text-muted sm:block">
+            <span className="mt-1 block whitespace-nowrap text-[9px] leading-4 font-medium text-text-muted sm:text-[10px]">
               خنده بر هر درد بی‌درمان دواست
             </span>
           </span>
