@@ -77,7 +77,7 @@ export default async function JokePage({ params }: JokePageProps) {
           {collection.jokes.map((joke, index) => (
             <article key={index} className="flex gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm sm:gap-5 sm:p-6">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-primary/10 text-sm font-black text-accent-primary">{index + 1}</span>
-              <p className="pt-0.5 text-base leading-8 text-text-primary sm:text-lg">{joke}</p>
+              <div className="min-w-0"><h2 className="mb-1 text-sm font-bold text-text-secondary">{joke.title}</h2><p className="text-base leading-8 text-text-primary sm:text-lg">{joke.content}</p></div>
             </article>
           ))}
         </div>
