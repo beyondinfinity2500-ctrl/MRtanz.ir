@@ -21,64 +21,67 @@ export default function HomePage() {
   return (
     <>
       {/* === HERO === */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-surface-elevated/50 via-background to-background" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--color-accent-primary)_0%,_transparent_50%)] opacity-[0.07]" />
-
-        <div className="relative container-main py-16 sm:py-20 md:py-28 text-center">
-          <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-surface/50 backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-yt animate-pulse" />
-            <span className="text-xs text-text-secondary font-medium">پخش جدید هر هفته</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-text-primary mb-4 leading-tight">
-            مستر
-            <span className="text-accent-primary"> طنز</span>
-          </h1>
-
-          <p className="text-text-secondary text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
-            بهترین کلیپ‌های طنز فارسی، استندآپ کمدی، و جوک‌های خنده‌دار
-            <br className="hidden sm:block" />
-            از کانال یوتیوب مستر طنز
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <a
-              href="https://youtube.com/iraniandiaspora?sub_confirmation=1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-lg px-6 py-3 text-sm font-bold bg-yt text-white hover:bg-yt/90 transition-all duration-200 shadow-lg shadow-yt/20"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-              </svg>
-              سابسکرایب یوتیوب
-            </a>
-
-            <Link
-              href="/videos/"
-              className="inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-bold bg-surface-elevated text-text-primary border border-border hover:border-accent-primary/50 hover:text-accent-primary transition-all duration-200"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              مشاهده ویدیوها
-            </Link>
-          </div>
-
-          <div className="mt-10 flex items-center justify-center gap-6 sm:gap-8 text-text-muted text-xs sm:text-sm">
-            <div className="flex items-center gap-1.5">
-              <svg className="w-4 h-4 text-accent-primary" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-              </svg>
-              <span>طنز تمیز و سالم</span>
+      <section className="relative isolate overflow-hidden border-b border-border/70 bg-gradient-to-br from-[#fff8e6] via-[#fffdf8] to-[#f8f4eb]">
+        <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-accent-primary/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-accent-secondary/10 blur-3xl" />
+        <div className="container-main relative grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[1.15fr_.85fr] md:gap-12 md:py-20">
+          <div className="text-center md:text-right">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent-primary/25 bg-white/80 px-3 py-1.5 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-yt" />
+              <span className="text-xs font-semibold text-text-secondary">پخش جدید هر هفته</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <svg className="w-4 h-4 text-accent-primary" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-              </svg>
-              <span>بروزرسانی هفتگی</span>
+
+            <div className="mb-4 flex items-center justify-center gap-3 md:justify-start">
+              <img src="/mrtanz-logo.svg" alt="" width="68" height="68" className="h-14 w-14 sm:h-16 sm:w-16" />
+              <h1 className="text-4xl font-black leading-tight tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
+                مستر <span className="text-accent-primary">طنز</span>
+              </h1>
+            </div>
+
+            <p className="mx-auto mb-7 max-w-xl text-base leading-8 text-text-secondary sm:text-lg md:mx-0">
+              بهترین کلیپ‌های طنز فارسی، استندآپ کمدی، و جوک‌های خنده‌دار
+              <br className="hidden sm:block" />
+              از کانال یوتیوب مستر طنز
+            </p>
+
+            <div className="flex flex-col items-stretch justify-center gap-3 min-[420px]:flex-row min-[420px]:items-center md:justify-start">
+              <a
+                href="https://youtube.com/iraniandiaspora?sub_confirmation=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-yt px-6 py-3 text-sm font-bold text-white shadow-lg shadow-yt/15 transition hover:-translate-y-0.5 hover:bg-yt/90"
+              >
+                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 23.498 6.186zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+                سابسکرایب یوتیوب
+              </a>
+              <Link
+                href="/videos/"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3 text-sm font-bold text-text-primary shadow-sm transition hover:-translate-y-0.5 hover:border-accent-primary/60 hover:text-accent-primary"
+              >
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                مشاهده ویدیوها
+              </Link>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-text-muted md:justify-start sm:text-sm">
+              <span className="inline-flex items-center gap-1.5"><span className="text-accent-primary">✓</span> طنز تمیز و سالم</span>
+              <span className="inline-flex items-center gap-1.5"><span className="text-accent-primary">✓</span> بروزرسانی هفتگی</span>
+            </div>
+          </div>
+
+          <div className="mx-auto w-full max-w-sm md:max-w-md">
+            <div className="relative rounded-[2rem] border border-white/80 bg-white/75 p-4 shadow-[0_24px_70px_rgba(70,55,20,0.12)] backdrop-blur-sm sm:p-6">
+              <div className="absolute -left-3 -top-3 rounded-2xl bg-accent-primary px-3 py-2 text-xs font-black text-[#33270b] shadow-md">لبخند روزانه :)</div>
+              <div className="rounded-2xl bg-[#fff8e6] p-5 text-center sm:p-7">
+                <img src="/mrtanz-logo.svg" alt="نشان مستر طنز" width="180" height="180" className="mx-auto h-36 w-36 sm:h-44 sm:w-44" />
+                <p className="mt-3 text-base font-extrabold leading-8 text-text-primary sm:text-lg">خنده بر هر درد بی درمان دواست</p>
+                <span className="mt-2 inline-block rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-text-muted">مستر طنز</span>
+              </div>
             </div>
           </div>
         </div>
