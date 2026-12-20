@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { YouTubeBanner } from "@/components/Social";
-import { AdBanner } from "@/components/AdBanner";
+import { AdBanner, AdBannerProvider } from "@/components/AdBanner";
 
 export const metadata: Metadata = {
   title: {
