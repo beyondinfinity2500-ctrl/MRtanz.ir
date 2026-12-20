@@ -1,5 +1,3 @@
-"use client";
-
 import { youtubeConfig } from "@/data/site";
 
 export function YouTubeCTA() {
