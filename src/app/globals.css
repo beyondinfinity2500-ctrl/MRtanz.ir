@@ -31,7 +31,9 @@ html {
 
 body {
   min-height: 100vh;
-  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;\n  font-feature-settings: "kern" 1;\n  font-optical-sizing: auto;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-feature-settings: "kern" 1;
+  font-optical-sizing: auto;
   background: var(--color-background);
   color: var(--color-text-primary);
   line-height: 1.8;
