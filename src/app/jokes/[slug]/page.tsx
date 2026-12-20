@@ -52,6 +52,7 @@ export default async function JokePage({ params }: JokePageProps) {
   const collection = getJokeCollectionBySlug(slug);
 
   if (collection) {
+    const nextCollection = jokeCollections.find((item) => item.number === collection.number + 1);
     const canonicalUrl = `${siteConfig.url}/jokes/${collection.slug}/`;
     const shareText = `${collection.title} - ${canonicalUrl}`;
 
@@ -96,7 +97,7 @@ export default async function JokePage({ params }: JokePageProps) {
           {collection.number > 1 && (
             <Link href={`/jokes/joke-${collection.number - 1}/`} className="rounded-lg border border-border px-4 py-2 text-sm font-semibold hover:border-accent-primary">مجموعه قبلی ←</Link>
           )}
-          <Link href={`/jokes/joke-${collection.number + 1}/`} className="rounded-lg bg-accent-primary px-4 py-2 text-sm font-bold text-white hover:opacity-90">مجموعه بعدی ←</Link>
+          {nextCollection && <Link href={`/jokes/${nextCollection.slug}/`} className="rounded-lg bg-accent-primary px-4 py-2 text-sm font-bold text-white hover:opacity-90">مجموعه بعدی ←</Link>}
         </nav>
       </div>
     );
