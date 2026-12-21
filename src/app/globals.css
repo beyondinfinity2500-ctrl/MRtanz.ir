@@ -56,44 +56,32 @@ img { max-width: 100%; }
 
 /* Elegant seasonal Yalda greeting */
 .yalda-greeting {
-  position: relative;
-  z-index: 51;
-  display: flex;
-  min-height: 43px;
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-height: 34px;
   align-items: center;
   justify-content: center;
-  gap: clamp(14px, 3vw, 28px);
-  overflow: hidden;
-  padding: 5px 16px;
-  color: #ffe8b0;
-  background: linear-gradient(105deg, #321522 0%, #571d2c 48%, #321522 100%);
-  border-bottom: 1px solid rgba(232, 179, 91, .55);
-  isolation: isolate;
-}
-.yalda-greeting::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  opacity: .42;
-  background: radial-gradient(ellipse at 50% 120%, rgba(245, 139, 55, .34), transparent 58%);
-  animation: yalda-glow 3.8s ease-in-out infinite alternate;
+  gap: 7px;
+  padding: 3px 10px;
+  border: 1px solid rgba(183, 119, 49, .24);
+  border-radius: 999px;
+  color: #8b3c28;
+  background: linear-gradient(110deg, #fff8e9, #fff0d4 52%, #fff8e9);
+  white-space: nowrap;
 }
 .yalda-message {
   font-family: "Vazirmatn", Tahoma, sans-serif;
-  font-size: clamp(15px, 2.2vw, 19px);
+  font-size: clamp(11px, 1.4vw, 14px);
   font-weight: 800;
-  letter-spacing: .015em;
-  line-height: 1.8;
-  color: #ffe7b0;
-  text-shadow: 0 1px 2px rgba(0,0,0,.3), 0 0 14px rgba(255,190,92,.24);
+  line-height: 1.6;
+  color: #713322;
 }
 .yalda-flame {
   display: inline-block;
-  color: #ffbd62;
-  font-size: 19px;
+  color: #d97732;
+  font-size: 13px;
   line-height: 1;
-  text-shadow: 0 0 7px rgba(255,151,61,.9), 0 0 16px rgba(255,92,55,.65);
+  text-shadow: 0 0 6px rgba(255,151,61,.55);
   animation: yalda-flicker 1.25s ease-in-out infinite alternate;
 }
 .yalda-flame-end { animation-delay: .55s; }
@@ -101,10 +89,10 @@ img { max-width: 100%; }
   from { transform: translateY(1px) scale(.88) rotate(-8deg); opacity: .72; }
   to { transform: translateY(-2px) scale(1.13) rotate(8deg); opacity: 1; }
 }
-@keyframes yalda-glow {
-  from { opacity: .25; }
-  to { opacity: .62; }
+@media (max-width: 380px) {
+  .yalda-greeting { gap: 4px; padding-inline: 6px; }
+  .yalda-message { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .yalda-greeting::before, .yalda-flame { animation: none; }
+  .yalda-flame { animation: none; }
 }
