@@ -8,7 +8,7 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
-      <div className="container-main flex min-h-14 items-center justify-between gap-3 md:min-h-[68px]">
+      <div className="container-main relative flex min-h-14 items-center justify-between gap-3 md:min-h-[68px]">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="مستر طنز، صفحه اصلی">
           <img src="/mrtanz-logo.svg" alt="" width="40" height="40" className="h-9 w-9" />
           <span className="text-xl font-black text-brand-lapis">مستر <span className="text-brand-teal">طنز</span></span>
