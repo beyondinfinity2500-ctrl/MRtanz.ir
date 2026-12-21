@@ -33,7 +33,9 @@ jobs:
       - name: Install dependencies and apply compatible security updates
         run: |
           npm install
-          npm audit fix
+          # npm audit fix can return exit 1 when a residual advisory remains.
+          # Keep the pipeline running so audit, lint, typecheck and build report independently.
+          npm audit fix || echo "Some advisories remain; the dedicated audit step will report them."
 
       - name: Audit npm dependencies
         id: npm-audit
