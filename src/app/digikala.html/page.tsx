@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   description:
     "حمایت از مستر طنز با خرید از دیجی‌کالا از طریق لینک همکاری در فروش. بدون هزینه اضافه، به ادامه فعالیت مستر طنز کمک کنید.",
   alternates: {
-    canonical: `${siteConfig.url}/digikala.html`,
+    canonical: `${siteConfig.url}/digikala.html/`,
   },
   openGraph: {
     title: "حمایت از مستر طنز با خرید از دیجی‌کالا",
     description:
       "حمایت از مستر طنز با خرید از دیجی‌کالا از طریق لینک همکاری در فروش. بدون هزینه اضافه.",
     type: "website",
-    url: `${siteConfig.url}/digikala.html`,
+    url: `${siteConfig.url}/digikala.html/`,
   },
 };
 
