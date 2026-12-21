@@ -16,7 +16,7 @@ export const metadata = {
 
 const categories = getVideoCategories();
 const featuredJoke = getFeaturedJoke();
-const homeVideos = popularVideos.filter((video) => video.id !== featuredVideo?.id).slice(0, 4);
+const homeVideos = popularVideos.filter((video) => video.id !== featuredVideo?.id && Boolean(video.youtubeId || video.thumbnail)).slice(0, 4);
 
 export default function HomePage() {
   return (
@@ -132,7 +132,7 @@ export default function HomePage() {
         <div className="rounded-2xl border border-border bg-white px-5 py-7 text-center sm:px-8">
           <h2 className="text-xl font-extrabold sm:text-2xl">مستر طنز را دنبال کنید</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-text-secondary">برای دیدن ویدیوهای تازه و کلیپ‌های طنز، کانال‌های مستر طنز را دنبال کنید.</p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3"><YouTubeCTA /><a href="https://www.aparat.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-brand-teal px-5 py-2 text-sm font-bold text-brand-teal">تماشای آپارات</a></div>
+          <div className="mt-5 flex flex-wrap justify-center gap-3"><YouTubeCTA /></div>
         </div>
       </section>
     </>
