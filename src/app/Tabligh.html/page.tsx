@@ -73,6 +73,13 @@ export default function TablighLegacyPage() {
         </section>
 
         <section className="card p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-text-primary mb-4">تخفیف ویژه سفارش اول</h2>
+          <p className="text-text-secondary text-base leading-relaxed">
+            طبق پیشنهاد صفحه تبلیغات قدیمی مستر طنز، برای اولین سفارش مشتریان تخفیف ویژه در نظر گرفته می‌شود. برای اطلاع از شرایط و دریافت مشاوره، از طریق واتساپ پیام بدهید.
+          </p>
+        </section>
+
+        <section className="card p-6 sm:p-8">
           <h2 className="text-xl font-bold text-text-primary mb-4">تماس</h2>
           <p className="text-text-secondary text-base leading-relaxed mb-4">
             برای شروع و مشاوره لطفاً در واتساپ پیام ارسال بفرمایید.
