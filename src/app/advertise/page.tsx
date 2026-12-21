@@ -40,6 +40,13 @@ export default function AdvertisePage() {
         </section>
 
         <section className="card p-5">
+          <h2 className="font-bold text-text-primary mb-3">تخفیف سفارش اول</h2>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            برای اولین سفارش مشتریان، تخفیف ویژه در نظر گرفته می‌شود. جزئیات و شرایط را از طریق واتساپ هماهنگ کنید.
+          </p>
+        </section>
+
+        <section className="card p-5">
           <h2 className="font-bold text-text-primary mb-3">تماس</h2>
           <p className="text-sm text-text-muted mb-3">
             برای شروع و مشاوره لطفاً در واتساپ پیام ارسال بفرمایید
