@@ -52,3 +52,59 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: no-preference) { a,button { transition: color .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 @media (max-width: 767px) { body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); } }
+
+
+/* Elegant seasonal Yalda greeting */
+.yalda-greeting {
+  position: relative;
+  z-index: 51;
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 28px);
+  overflow: hidden;
+  padding: 5px 16px;
+  color: #ffe8b0;
+  background: linear-gradient(105deg, #321522 0%, #571d2c 48%, #321522 100%);
+  border-bottom: 1px solid rgba(232, 179, 91, .55);
+  isolation: isolate;
+}
+.yalda-greeting::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: .42;
+  background: radial-gradient(ellipse at 50% 120%, rgba(245, 139, 55, .34), transparent 58%);
+  animation: yalda-glow 3.8s ease-in-out infinite alternate;
+}
+.yalda-message {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  font-size: clamp(15px, 2.2vw, 19px);
+  font-weight: 800;
+  letter-spacing: .015em;
+  line-height: 1.8;
+  color: #ffe7b0;
+  text-shadow: 0 1px 2px rgba(0,0,0,.3), 0 0 14px rgba(255,190,92,.24);
+}
+.yalda-flame {
+  display: inline-block;
+  color: #ffbd62;
+  font-size: 19px;
+  line-height: 1;
+  text-shadow: 0 0 7px rgba(255,151,61,.9), 0 0 16px rgba(255,92,55,.65);
+  animation: yalda-flicker 1.25s ease-in-out infinite alternate;
+}
+.yalda-flame-end { animation-delay: .55s; }
+@keyframes yalda-flicker {
+  from { transform: translateY(1px) scale(.88) rotate(-8deg); opacity: .72; }
+  to { transform: translateY(-2px) scale(1.13) rotate(8deg); opacity: 1; }
+}
+@keyframes yalda-glow {
+  from { opacity: .25; }
+  to { opacity: .62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yalda-greeting::before, .yalda-flame { animation: none; }
+}
