@@ -83,7 +83,7 @@ export const adSlots: Record<AdSlotName, AdSlotConfig> = {
     label: "تبلیغات بین جوک‌ها",
     width: "100%",
     height: "90px",
-    enabled: true,
+    enabled: false,
   },
   CONTENT_AD: {
     name: "CONTENT_AD",
