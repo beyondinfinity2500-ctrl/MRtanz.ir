@@ -1,92 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #fbfaf6;
+  --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-elevated: #fffdf8;
+  --color-surface-elevated: #ffffff;
   --color-card: #ffffff;
-  --color-border: #e9e5dc;
-
-  --color-text-primary: #252b35;
-  --color-text-secondary: #5e6570;
-  --color-text-muted: #858b92;
-
-  --color-accent-primary: #e8ad22;
-  --color-accent-secondary: #ef7868;
-  --color-yt: #e62117;
-
+  --color-border: #dce8e8;
+  --color-text-primary: #17244a;
+  --color-text-secondary: #526078;
+  --color-text-muted: #718096;
+  --color-accent-primary: #0e7c86;
+  --color-accent-secondary: #0e7c86;
+  --color-yt: #b3263e;
   --color-success: #23845b;
   --color-warning: #d99016;
   --color-error: #d94b4b;
+  --color-brand-lapis: #17244a;
+  --color-brand-teal: #0e7c86;
+  --color-pomegranate: #b3263e;
+  --color-saffron: #f2b01e;
+  --color-soft-band: #f2f8f8;
 }
 
 * { box-sizing: border-box; }
-
-html {
-  direction: rtl;
-  scroll-behavior: smooth;
-  background: var(--color-background);
-  text-rendering: optimizeLegibility;
-}
-
+html { direction: rtl; scroll-behavior: smooth; background: #fff; text-rendering: optimizeLegibility; }
 body {
   min-height: 100vh;
   font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
   font-feature-settings: "kern" 1;
-  font-optical-sizing: auto;
-  background: var(--color-background);
-  color: var(--color-text-primary);
-  line-height: 1.8;
+  background: #fff;
+  color: #17244a;
+  line-height: 1.9;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-h1, h2, h3, h4 {
-  font-family: inherit;
-  color: var(--color-text-primary);
-  text-wrap: pretty;
-}
-
-h1 { font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 900; line-height: 1.25; }
-h2 { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 800; line-height: 1.4; }
-h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.5; }
-
+h1,h2,h3,h4 { color: #17244a; text-wrap: pretty; }
+h1 { font-weight: 900; line-height: 1.45; }
+h2 { font-weight: 800; line-height: 1.5; }
+h3 { font-weight: 700; line-height: 1.6; }
 a { text-underline-offset: 4px; }
-button, a { -webkit-tap-highlight-color: transparent; }
-
-.container-main {
-  width: 100%;
-  max-width: 1240px;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 1.75rem);
-}
-
-.card {
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  box-shadow: 0 5px 22px rgb(37 43 53 / 4%);
-}
-
-::selection { background: #f7df9d; color: #252b35; }
-
-:focus-visible {
-  outline: 3px solid rgb(232 173 34 / 70%);
-  outline-offset: 3px;
-  border-radius: 5px;
-}
-
+button,a { -webkit-tap-highlight-color: transparent; }
+.container-main { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 1.5rem); }
+.card { background: #fff; border: 1px solid #dce8e8; border-radius: 12px; box-shadow: none; }
+.home-intro { background: linear-gradient(180deg,#f2f8f8 0%,#fff 100%); border-bottom: 1px solid #dce8e8; }
+.soft-section { background: #f2f8f8; }
+.joke-feature { position: relative; overflow: hidden; border: 1px solid #0e7c86; border-radius: 44px 44px 16px 16px; background: #fff; padding: clamp(1.25rem,4vw,2rem); }
+.category-scroller { scrollbar-width: thin; scrollbar-color: #b9d5d5 transparent; }
+::selection { background: #d9eeee; color: #17244a; }
+:focus-visible { outline: 3px solid #0e7c86; outline-offset: 3px; border-radius: 5px; }
 img { max-width: 100%; }
-
-@media (prefers-reduced-motion: no-preference) {
-  a, button { transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
+@media (prefers-reduced-motion: no-preference) { a,button { transition: color .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media (max-width: 767px) { body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); } }
