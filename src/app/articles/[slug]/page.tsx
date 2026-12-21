@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { articles } from "@/data/articles";
 import { siteConfig } from "@/data/site";
 
@@ -12,11 +13,11 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: ArticlePageProps) {
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find((a) => a.slug === decodeURIComponent(slug));
   if (!article) {
-    return;
+    return { title: "مقاله یافت نشد | مستر طنز" };
   }
 
   return {
@@ -47,7 +48,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       url: siteConfig.url,
     },
     datePublished: article.publishedAt,
-    dateModified: article.updatedAt,
+    ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
+    ...(article.image ? { image: new URL(article.image, siteConfig.url).toString() } : {}),
+    inLanguage: siteConfig.language,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${siteConfig.url}/articles/${article.slug}/`,
@@ -86,9 +89,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <span className="text-xs text-text-muted">{article.publishedAt ? new Date(article.publishedAt).toLocaleDateString("fa-IR") : ""}</span>
         </div>
 
-        <p className="text-text-secondary text-lg leading-relaxed mb-6">
-          {article.content}
-        </p>
+        <div className="mb-6 space-y-4 text-text-secondary text-lg leading-relaxed">
+          {article.content.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
 
         {/* Share */}
         <div className="flex flex-wrap gap-2 mb-6">
