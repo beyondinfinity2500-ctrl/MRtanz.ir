@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const { slug } = await params;
   const article = articles.find((a) => a.slug === decodeURIComponent(slug));
   if (!article) {
-    return;
+    return { title: "مقاله یافت نشد | مستر طنز" };
   }
 
   return {
