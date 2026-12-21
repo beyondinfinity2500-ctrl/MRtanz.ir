@@ -7,6 +7,12 @@ import { navigationItems } from "@/data/site";
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   return (
+    <>
+    <div className="yalda-greeting" role="note" aria-label="تبریک شب یلدا">
+      <span className="yalda-flame yalda-flame-start" aria-hidden="true">✦</span>
+      <span className="yalda-message">یلدا خجسته باد</span>
+      <span className="yalda-flame yalda-flame-end" aria-hidden="true">✦</span>
+    </div>
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
       <div className="container-main flex min-h-14 items-center justify-between gap-3 md:min-h-[68px]">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="مستر طنز، صفحه اصلی">
@@ -22,5 +28,6 @@ export function Header() {
       </div>
       {mobileMenuOpen && <nav className="border-t border-border bg-white px-4 py-2 shadow-lg md:hidden">{navigationItems.map((item) => <Link key={item.href} href={item.href} className="block min-h-11 rounded-lg px-3 py-2 text-sm font-semibold text-brand-lapis hover:bg-soft-band" onClick={() => setMobileMenuOpen(false)}>{item.label}</Link>)}</nav>}
     </header>
+    </>
   );
 }
