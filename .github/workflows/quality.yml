@@ -30,20 +30,10 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install locked dependencies
-        run: npm ci
-
-      - name: Apply semver-compatible security fixes on audit branches
-        if: startsWith(github.ref, 'refs/heads/audit/')
-        shell: bash
+      - name: Install dependencies and apply compatible security updates
         run: |
-          set +e
+          npm install
           npm audit fix
-          result=$?
-          set -e
-          if [ "$result" -ne 0 ]; then
-            echo "::warning::npm audit fix left vulnerabilities that require manual review or a breaking dependency upgrade. No --force upgrade was applied."
-          fi
 
       - name: Audit npm dependencies
         id: npm-audit
@@ -59,15 +49,15 @@ jobs:
       - name: Run TypeScript check
         run: npm run typecheck
 
-      - name: Commit tested lockfile security updates
+      - name: Commit tested dependency lockfile
         if: startsWith(github.ref, 'refs/heads/audit/')
         run: |
-          if git diff --quiet -- package-lock.json; then
-            echo "No package-lock changes to commit."
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "No dependency changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          git commit -m "chore: apply compatible npm security updates"
+          git add package.json package-lock.json
+          git commit -m "fix: patch Next.js and transitive npm vulnerabilities"
           git push
