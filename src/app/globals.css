@@ -55,6 +55,19 @@ img { max-width: 100%; }
 
 
 /* Elegant seasonal Yalda greeting */
+@media (max-width: 767px) {
+  .yalda-greeting {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    min-height: 30px;
+    gap: 5px;
+    padding: 2px 7px;
+  }
+  .yalda-message { font-size: 11px; }
+  .yalda-flame { font-size: 11px; }
+}
 .yalda-greeting {
   display: inline-flex;
   flex: 0 1 auto;
