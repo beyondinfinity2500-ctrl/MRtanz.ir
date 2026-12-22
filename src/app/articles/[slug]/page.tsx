@@ -4,8 +4,8 @@ import { articles } from "@/data/articles";
 import { siteConfig } from "@/data/site";
 
 function renderInlineLinks(value: string) {
-  return value.split(/(<a href="[^"]+">.*?<\\/a>)/g).map((part, index) => {
-    const match = part.match(/^<a href="([^"]+)">([\\s\\S]*)<\\/a>$/);
+  return value.split(/(<a href="[^"]+">.*?<\/a>)/g).map((part, index) => {
+    const match = part.match(/^<a href="([^"]+)">([\s\S]*)<\/a>$/);
     if (!match) return part;
     const [, href, label] = match;
     return href.startsWith("/")
