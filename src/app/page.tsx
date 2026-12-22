@@ -9,7 +9,7 @@ import { siteConfig } from "@/data/site";
 import Link from "next/link";
 
 export const metadata = {
-  title: "کلیپ طنز، استندآپ و جوک فارسی | مستر طنز",
+  title: "کلیپ طنز، استندآپ و جوک فارسی",
   description: "کلیپ خنده‌دار، استندآپ کمدی، دوبلهٔ طنز و جوک کوتاه فارسی در مستر طنز",
   alternates: { canonical: siteConfig.url },
 };
