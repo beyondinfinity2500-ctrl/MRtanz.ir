@@ -85,7 +85,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     image: new URL(article.image || siteConfig.ogImage, siteConfig.url).toString(),
     articleSection: article.category,
     keywords: article.tags,
-    wordCount: article.sections?.flatMap((section) => [...section.paragraphs, ...(section.subsections ?? []).flatMap((subsection) => subsection.paragraphs)]).join(" ").split(/\\s+/).filter(Boolean).length,
+    wordCount: article.sections?.flatMap((section) => [...section.paragraphs, ...(section.subsections ?? []).flatMap((subsection) => subsection.paragraphs)]).join(" ").split(/\s+/).filter(Boolean).length,
     isAccessibleForFree: true,
     inLanguage: siteConfig.language,
     mainEntityOfPage: {
