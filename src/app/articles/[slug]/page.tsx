@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       url: `${siteConfig.url}/articles/${article.slug}/`,
       title: article.title,
       description: article.excerpt,
-      images: [{ url: imageUrl, alt: article.imageAlt || `تصویر شاخص مقاله ${article.title}` }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: article.imageAlt || `تصویر شاخص مقاله ${article.title}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
-      images: [{ url: imageUrl, alt: article.imageAlt || `تصویر شاخص مقاله ${article.title}` }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: article.imageAlt || `تصویر شاخص مقاله ${article.title}` }],
     },
   };
 }
