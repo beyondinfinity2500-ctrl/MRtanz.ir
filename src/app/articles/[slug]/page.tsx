@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const { slug } = await params;
   const article = articles.find((a) => a.slug === decodeURIComponent(slug));
   if (!article) {
-    return { title: "مقاله یافت نشد | مستر طنز" };
+    return { title: "مقاله یافت نشد" };
   }
 
   const imageUrl = new URL(article.image || siteConfig.ogImage, siteConfig.url).toString();
