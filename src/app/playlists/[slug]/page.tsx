@@ -50,6 +50,32 @@ export default async function PlaylistPage({ params }: PlaylistPageProps) {
   const playlistVideos = videos.filter(
     (v) => v.category === playlist.category || v.tags.some((t) => playlist.category.includes(t))
   );
+  const pageUrl = `${siteConfig.url}/playlists/${playlist.slug}/`;
+  const playlistJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: playlist.title,
+    description: playlist.description,
+    url: pageUrl,
+    inLanguage: siteConfig.language,
+    isPartOf: { "@type": "WebSite", "@id": `${siteConfig.url}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: playlistVideos.map((video, index) => ({
+        "@type": "ListItem", position: index + 1, name: video.title,
+        url: `${siteConfig.url}/videos/${video.slug}/`,
+      })),
+    },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "پلی‌لیست‌ها", item: `${siteConfig.url}/playlists/` },
+      { "@type": "ListItem", position: 3, name: playlist.title, item: pageUrl },
+    ],
+  };
 
   return (
     <div className="container-main py-8 md:py-12">
@@ -233,6 +259,8 @@ export default async function PlaylistPage({ params }: PlaylistPageProps) {
           سابسکرایب کانال یوتیوب
         </a>
       </div>
+      <script type="application/ld+json">{JSON.stringify(playlistJsonLd).replace(/</g, "\\u003c")}</script>
+      <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c")}</script>
     </div>
   );
 }
