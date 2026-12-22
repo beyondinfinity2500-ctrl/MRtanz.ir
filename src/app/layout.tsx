@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
 import { Header } from "@/components/Header";
-import { QuoteTicker } from "@/components/QuoteTicker";
 import { Footer } from "@/components/Footer";
 import { AdBanner, AdBannerProvider } from "@/components/AdBanner";
 import { BottomNav } from "@/components/BottomNav";
@@ -59,7 +58,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd) }} />
       </head>
       <body className="flex min-h-screen flex-col">
-        <QuoteTicker />
         <Header />
         <AdBannerProvider>
           <main className="flex-1">
