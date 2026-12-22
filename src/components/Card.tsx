@@ -103,7 +103,7 @@ export function ArticleCard({ article, className }: { article: Article; classNam
       <div className="relative overflow-hidden rounded-md">
         {article.image && (
           <Link href={`/articles/${article.slug}/`} aria-label={article.title} className="block">
-            <img src={article.image} alt={article.title} loading="lazy" width="1200" height="630" className="w-full h-48 object-cover transition-opacity group-hover:opacity-90" />
+            <img src={article.image} alt={article.imageAlt || `تصویر شاخص مقاله ${article.title}`} loading="lazy" width="1200" height="630" className="w-full h-48 object-cover transition-opacity group-hover:opacity-90" />
           </Link>
         )}
         {!article.image && (

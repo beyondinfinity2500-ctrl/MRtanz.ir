@@ -78,6 +78,7 @@ export interface Article {
   tags: string[];
   featured: boolean;
   image?: string;
+  imageAlt?: string;
   cta?: {
     label: string;
     href: string;

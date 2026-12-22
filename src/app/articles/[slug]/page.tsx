@@ -140,6 +140,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
       {/* Article Content */}
       <article className="card p-6 sm:p-8 mb-8">
+        {article.image ? <figure className="mb-6 overflow-hidden rounded-2xl border border-border bg-soft-band"><img src={article.image} alt={article.imageAlt || `تصویر شاخص مقاله ${article.title}`} width="1200" height="630" fetchPriority="high" decoding="async" className="aspect-[1200/630] w-full object-cover" /></figure> : null}
         <h1 className="text-2xl sm:text-3xl font-extrabold text-text-primary mb-4">
           {article.title}
         </h1>
