@@ -3,6 +3,17 @@ import type { Metadata } from "next";
 import { articles } from "@/data/articles";
 import { siteConfig } from "@/data/site";
 
+function renderInlineLinks(value: string) {
+  return value.split(/(<a href="[^"]+">.*?<\\/a>)/g).map((part, index) => {
+    const match = part.match(/^<a href="([^"]+)">([\\s\\S]*)<\\/a>$/);
+    if (!match) return part;
+    const [, href, label] = match;
+    return href.startsWith("/")
+      ? <Link key={index} href={href} className="text-accent-primary hover:underline">{label}</Link>
+      : <a key={index} href={href} target="_blank" rel="noopener noreferrer" className="text-accent-primary hover:underline">{label}</a>;
+  });
+}
+
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
@@ -134,8 +145,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           {article.sections?.length ? article.sections.map((section, index) => (
             <section key={section.heading} aria-labelledby={`article-section-${index}`}>
               <h2 id={`article-section-${index}`} className="text-xl sm:text-2xl font-extrabold text-text-primary mb-3">{section.heading}</h2>
-              {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex} className="mb-3">{paragraph}</p>)}
-              {section.bullets?.length ? <ul className="list-disc pr-6 space-y-2 mb-4">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+              {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex} className="mb-3">{renderInlineLinks(paragraph)}</p>)}
+              {section.bullets?.length ? <ul className="list-disc pr-6 space-y-2 mb-4">{section.bullets.map((item) => <li key={item}>{renderInlineLinks(item)}</li>)}</ul> : null}
               {section.subsections?.map((subsection) => (
                 <div key={subsection.heading} className="mt-5">
                   <h3 className="text-lg sm:text-xl font-bold text-text-primary mb-2">{subsection.heading}</h3>
