@@ -6,14 +6,14 @@ export const metadata: Metadata = {
   description:
     "سفارش تبلیغات و اسپانسری در مستر طنز — ساخت کلیپ و ترانه تبلیغاتی برای برند شما. تبلیغات در ویدیوها و کلیپ‌های طنز",
   alternates: {
-    canonical: `${siteConfig.url}/Tabligh.html/`,
+    canonical: `${siteConfig.url}/advertise/`,
   },
   openGraph: {
     title: "تبلیغات در مستر طنز",
     description:
       "سفارش تبلیغات و اسپانسری در مستر طنز — ساخت کلیپ و ترانه تبلیغاتی برای برند شما",
     type: "website",
-    url: `${siteConfig.url}/Tabligh.html/`,
+    url: `${siteConfig.url}/advertise/`,
   },
 };
 
