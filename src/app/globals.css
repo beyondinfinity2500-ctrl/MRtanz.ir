@@ -54,77 +54,55 @@ img { max-width: 100%; }
 @media (max-width: 767px) { body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); } }
 
 
-/* Seasonal greeting in the header: centered between the brand and navigation. */
-.yalda-greeting {
-  display: inline-flex;
-  min-width: 0;
-  min-height: 34px;
+
+/* Header: logo, seasonal greeting and navigation stay in distinct columns. */
+.header-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 3px 10px;
-  border: 1px solid rgba(183, 119, 49, .24);
-  border-radius: 999px;
-  color: #8b3c28;
-  background: linear-gradient(110deg, #fff8e9, #fff0d4 52%, #fff8e9);
+  gap: 12px;
+  min-height: 68px;
+}
+.header-brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.header-desktop-nav { display: none; align-items: center; gap: clamp(10px, 1.5vw, 22px); white-space: nowrap; }
+.header-menu-button { display: grid; min-width: 42px; min-height: 42px; place-items: center; border-radius: 10px; color: #17244a; }
+.yalda-greeting {
+  justify-self: center; display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; min-height: 34px; padding: 3px 11px; border: 1px solid rgba(183,119,49,.24);
+  border-radius: 999px; color: #713322; background: linear-gradient(110deg,#fff8e9,#fff0d4 52%,#fff8e9);
   white-space: nowrap;
 }
-.yalda-message {
-  font-family: "Vazirmatn", Tahoma, sans-serif;
-  font-size: clamp(10px, 1.2vw, 14px);
-  font-weight: 800;
-  line-height: 1.6;
-  color: #713322;
-}
-.yalda-flame {
-  display: inline-block;
-  color: #d97732;
-  font-size: 13px;
-  line-height: 1;
-  text-shadow: 0 0 6px rgba(255,151,61,.55);
-  animation: yalda-flicker 1.25s ease-in-out infinite alternate;
-}
-.yalda-flame-end { animation-delay: .55s; }
-@keyframes yalda-flicker {
-  from { transform: translateY(1px) scale(.88) rotate(-8deg); opacity: .72; }
-  to { transform: translateY(-2px) scale(1.13) rotate(8deg); opacity: 1; }
-}
-@media (max-width: 767px) {
-  .yalda-greeting { min-height: 29px; gap: 4px; padding: 2px 6px; }
-  .yalda-message { font-size: 10px; }
-  .yalda-flame { font-size: 10px; }
-}
-@media (max-width: 380px) {
-  .yalda-greeting { gap: 3px; padding-inline: 4px; }
-  .yalda-message { font-size: 9px; }
-  .yalda-flame { font-size: 9px; }
-}
-
-/* Rotating Persian humor and happiness quotes on every page. */
+.yalda-message { font-size: clamp(10px,1.1vw,14px); font-weight: 800; line-height: 1.6; }
+.yalda-flame { color: #d97732; font-size: 13px; animation: yalda-flicker 1.25s ease-in-out infinite alternate; }
+@keyframes yalda-flicker { from { transform: translateY(1px) scale(.88) rotate(-8deg); opacity:.72; } to { transform: translateY(-2px) scale(1.13) rotate(8deg); opacity:1; } }
 .quote-ticker {
-  display: flex;
-  min-height: 42px;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 7px 16px;
-  border-bottom: 1px solid rgba(20, 118, 126, .12);
-  background: linear-gradient(90deg, #f0fbfa, #fffaf0 50%, #f0fbfa);
-  color: #244b52;
-  text-align: center;
+  display:flex; min-height:42px; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 10px;
+  padding:6px 14px; border-bottom:1px solid rgba(20,118,126,.12);
+  background:linear-gradient(90deg,#f0fbfa,#fffaf0 50%,#f0fbfa); color:#244b52; text-align:center;
 }
-.quote-ticker-text {
-  margin: 0;
-  font-family: "Vazirmatn", Tahoma, sans-serif;
-  font-size: clamp(11px, 1.25vw, 14px);
-  font-weight: 700;
-  line-height: 1.8;
+.quote-ticker-text { margin:0; font-size:clamp(11px,1.2vw,14px); font-weight:700; line-height:1.8; }
+.quote-ticker-source { color:#8b6b43; font-size:10px; white-space:nowrap; }
+.quote-ticker-mark { color:#c17a32; font-family:Georgia,serif; font-size:19px; line-height:1; }
+@media (min-width:768px) {
+  .header-main { grid-template-columns:auto minmax(150px,1fr) auto; }
+  .header-desktop-nav { display:flex; grid-column:3; grid-row:1; }
+  .yalda-greeting { grid-column:2; grid-row:1; }
+  .header-menu-button { display:none; }
 }
-.quote-ticker-mark { color: #c17a32; font-family: Georgia, serif; font-size: 19px; line-height: 1; }
-@media (max-width: 380px) {
-  .quote-ticker { min-height: 38px; gap: 6px; padding-inline: 8px; }
-  .quote-ticker-text { font-size: 10px; }
+@media (max-width:767px) {
+  .header-main { min-height:58px; grid-template-columns:auto minmax(0,1fr) auto; gap:6px; }
+  .yalda-greeting { min-height:30px; gap:4px; padding:2px 7px; }
+  .yalda-message { font-size:10px; }
+  .yalda-flame { font-size:10px; }
+  .quote-ticker { min-height:38px; gap:5px 7px; padding-inline:7px; }
+  .quote-ticker-text { font-size:10px; }
+  .quote-ticker-source { font-size:9px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .yalda-flame { animation: none; }
+@media (max-width:380px) {
+  .header-brand { gap:4px; }
+  .header-brand span { font-size:16px; }
+  .yalda-greeting { gap:3px; padding-inline:4px; }
+  .yalda-message { font-size:9px; }
+  .quote-ticker-source { display:none; }
 }
+@media (prefers-reduced-motion: reduce) { .yalda-flame { animation:none; } }

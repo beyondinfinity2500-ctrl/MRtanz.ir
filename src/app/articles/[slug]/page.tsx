@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       url: `${siteConfig.url}/articles/${article.slug}/`,
       title: article.title,
       description: article.excerpt,
-      images: [{ url: imageUrl, alt: article.title }],
+      images: [{ url: imageUrl, alt: article.imageAlt || `تصویر شاخص مقاله ${article.title}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
-      images: [{ url: imageUrl, alt: article.title }],
+      images: [{ url: imageUrl, alt: article.imageAlt || `تصویر شاخص مقاله ${article.title}` }],
     },
   };
 }
@@ -83,6 +83,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     datePublished: article.publishedAt,
     ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
     image: new URL(article.image || siteConfig.ogImage, siteConfig.url).toString(),
+    imageAlt: article.imageAlt || `تصویر شاخص مقاله ${article.title}`,
     articleSection: article.category,
     keywords: article.tags,
     wordCount: article.sections?.flatMap((section) => [...section.paragraphs, ...(section.subsections ?? []).flatMap((subsection) => subsection.paragraphs)]).join(" ").split(/\s+/).filter(Boolean).length,
