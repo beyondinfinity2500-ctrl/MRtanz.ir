@@ -48,12 +48,30 @@ export interface Joke {
   attribution?: string;
 }
 
+export interface ArticleSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  subsections?: {
+    heading: string;
+    paragraphs: string[];
+    bullets?: string[];
+  }[];
+}
+
+export interface ArticleFaq {
+  question: string;
+  answer: string;
+}
+
 export interface Article {
   id: string;
   slug: string;
   title: string;
   excerpt: string;
   content: string;
+  sections?: ArticleSection[];
+  faqs?: ArticleFaq[];
   publishedAt: string;
   updatedAt?: string;
   category: string;
