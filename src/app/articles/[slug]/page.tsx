@@ -160,7 +160,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         {article.faqs?.length ? (
           <section className="mt-10 border-t border-border pt-7" aria-labelledby="article-faq-heading">
-            <h2 id="article-faq-heading" className="text-xl sm:text-2xl font-extrabold text-text-primary mb-5">پرسش‌های متداول درباره تاریخچه طنز ایران</h2>
+            <h2 id="article-faq-heading" className="text-xl sm:text-2xl font-extrabold text-text-primary mb-5">پرسش‌های متداول درباره {article.title}</h2>
             <div className="space-y-5">
               {article.faqs.map((faq) => (
                 <div key={faq.question}>
