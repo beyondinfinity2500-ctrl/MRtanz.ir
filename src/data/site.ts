@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: "مستر طنز",
   nameEn: "MrTanz",
-  url: "https://mrtanz.ir",
+  url: "https://www.mrtanz.ir",
   description: "کلیپ خنده‌دار، استندآپ کمدی، دوبلهٔ طنز و جوک کوتاه فارسی در مستر طنز",
   shortDescription: "کلیپ طنز، استندآپ کمدی و جوک فارسی",
-  ogImage: "/og-default.png",
+  ogImage: "/mrtanz-logo.svg",
   locale: "fa-IR",
   language: "fa",
   dir: "rtl" as const,

@@ -50,6 +50,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://mrtanz.ir/sitemap.xml",
+    host: "https://www.mrtanz.ir",
+    sitemap: "https://www.mrtanz.ir/sitemap.xml",
   };
 }

@@ -6,18 +6,46 @@ import { Footer } from "@/components/Footer";
 import { AdBanner, AdBannerProvider } from "@/components/AdBanner";
 import { BottomNav } from "@/components/BottomNav";
 
+const organizationId = `${siteConfig.url}/#organization`;
+const websiteId = `${siteConfig.url}/#website`;
+const logoUrl = new URL(siteConfig.ogImage, siteConfig.url).toString();
+
 export const metadata: Metadata = {
-  title: { default: "کلیپ طنز، استندآپ و جوک فارسی | مستر طنز", template: "%s | مستر طنز" },
-  description: "کلیپ خنده‌دار، استندآپ کمدی، دوبلهٔ طنز و جوک کوتاه فارسی در مستر طنز",
   metadataBase: new URL(siteConfig.url),
-  openGraph: { type: "website", locale: siteConfig.locale, url: siteConfig.url, siteName: siteConfig.name, title: "کلیپ طنز، استندآپ و جوک فارسی | مستر طنز", description: "کلیپ خنده‌دار، استندآپ کمدی، دوبلهٔ طنز و جوک کوتاه فارسی در مستر طنز", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }] },
-  twitter: { card: "summary_large_image", title: "کلیپ طنز، استندآپ و جوک فارسی | مستر طنز", description: "کلیپ خنده‌دار، استندآپ کمدی، دوبلهٔ طنز و جوک کوتاه فارسی در مستر طنز", images: [siteConfig.ogImage] },
-  robots: { index: true, follow: true },
+  applicationName: siteConfig.name,
+  title: { default: "مستر طنز | کلیپ طنز، استندآپ کمدی و جوک فارسی", template: "%s | مستر طنز" },
+  description: "مستر طنز؛ آرشیو کلیپ‌های طنز فارسی، استندآپ کمدی، دوبله‌های خنده‌دار، ویدیوهای سرگرم‌کننده و مجموعه جوک‌های کوتاه.",
   alternates: { canonical: siteConfig.url },
+  openGraph: {
+    type: "website", locale: siteConfig.locale, url: siteConfig.url, siteName: siteConfig.name,
+    title: "مستر طنز | کلیپ طنز، استندآپ کمدی و جوک فارسی",
+    description: "تماشای کلیپ‌های طنز فارسی، استندآپ کمدی، دوبله‌های خنده‌دار و خواندن مجموعه جوک‌های کوتاه در مستر طنز.",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "مستر طنز؛ کلیپ طنز و سرگرمی فارسی" }],
+  },
+  twitter: {
+    card: "summary_large_image", title: "مستر طنز | کلیپ طنز، استندآپ کمدی و جوک فارسی",
+    description: "کلیپ طنز فارسی، استندآپ کمدی، دوبله خنده‌دار و جوک کوتاه در مستر طنز.",
+    images: [{ url: siteConfig.ogImage, alt: "مستر طنز" }],
+  },
+  icons: { icon: [{ url: siteConfig.ogImage, type: "image/svg+xml" }] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
-const websiteJsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: siteConfig.name, url: siteConfig.url, description: siteConfig.description, inLanguage: siteConfig.language };
-const organizationJsonLd = { "@context": "https://schema.org", "@type": "Organization", name: siteConfig.name, url: siteConfig.url, logo: `${siteConfig.url}/og-default.png`, sameAs: ["https://youtube.com/@iraniandiaspora", "https://www.instagram.com/y22.ir"] };
+const websiteJsonLd = {
+  "@context": "https://schema.org", "@type": "WebSite", "@id": websiteId,
+  name: siteConfig.name, alternateName: siteConfig.nameEn, url: siteConfig.url,
+  description: siteConfig.description, inLanguage: siteConfig.language,
+  publisher: { "@id": organizationId },
+};
+const organizationJsonLd = {
+  "@context": "https://schema.org", "@type": "Organization", "@id": organizationId,
+  name: siteConfig.name, alternateName: siteConfig.nameEn, url: siteConfig.url,
+  logo: { "@type": "ImageObject", url: logoUrl },
+  sameAs: ["https://youtube.com/@iraniandiaspora", "https://www.instagram.com/y22.ir"],
+};
+function jsonLd(value: unknown) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -26,8 +54,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd) }} />
       </head>
       <body className="flex min-h-screen flex-col">
         <Header />

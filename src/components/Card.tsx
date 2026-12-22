@@ -102,12 +102,9 @@ export function ArticleCard({ article, className }: { article: Article; classNam
     >
       <div className="relative overflow-hidden rounded-md">
         {article.image && (
-          <img
-            src={article.image}
-            alt={article.title}
-            loading="lazy"
-            className="w-full h-48 object-cover transition-opacity group-hover:opacity-90"
-          />
+          <Link href={`/articles/${article.slug}/`} aria-label={article.title} className="block">
+            <img src={article.image} alt={article.title} loading="lazy" width="1200" height="630" className="w-full h-48 object-cover transition-opacity group-hover:opacity-90" />
+          </Link>
         )}
         {!article.image && (
           <div className="h-48 bg-border/50 flex items-center justify-center text-text-muted">
@@ -123,7 +120,7 @@ export function ArticleCard({ article, className }: { article: Article; classNam
       </div>
 
       <div className="p-4">
-        <h2 className="font-bold text-text-primary line-clamp-2 mb-2">{article.title}</h2>
+        <h2 className="font-bold text-text-primary line-clamp-2 mb-2"><Link href={`/articles/${article.slug}/`} className="hover:text-accent-primary">{article.title}</Link></h2>
         <p className="text-text-muted text-sm line-clamp-3 mb-3">
           {article.excerpt}
         </p>
@@ -139,9 +136,9 @@ export function ArticleCard({ article, className }: { article: Article; classNam
         </div>
 
         {article.cta && (
-          <a href={article.cta.href} className="mt-2 inline-flex items-center gap-1 text-xs text-accent-primary hover:underline">
+          <Link href={article.cta.href} className="mt-2 inline-flex items-center gap-1 text-xs text-accent-primary hover:underline">
             {article.cta.label}
-          </a>
+          </Link>
         )}
       </div>
     </article>

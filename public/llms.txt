@@ -4,15 +4,15 @@
 مستر طنز یک وب‌سایت فارسی‌زبان با چیدمان راست‌به‌چپ (RTL) در حوزه سرگرمی، طنز، کلیپ‌های کمدی و استندآپ کمدی است.
 
 ## بخش‌های اصلی
-- آرشیو ویدیوهای طنز: https://mrtanz.ir/videos/
-- پلی‌لیست‌های طنز: https://mrtanz.ir/playlists/
-- آرشیو جوک‌های فارسی: https://mrtanz.ir/jokes/
-- مجموعه‌های جوک: https://mrtanz.ir/jokes/joke-1/
-- مقالات: https://mrtanz.ir/articles/
+- آرشیو ویدیوهای طنز: https://www.mrtanz.ir/videos/
+- پلی‌لیست‌های طنز: https://www.mrtanz.ir/playlists/
+- آرشیو جوک‌های فارسی: https://www.mrtanz.ir/jokes/
+- مجموعه‌های جوک: https://www.mrtanz.ir/jokes/joke-1/
+- مقالات: https://www.mrtanz.ir/articles/
 - مقاله تاریخچه طنز ایران و بهترین طنزپردازان ایرانی: https://www.mrtanz.ir/articles/تاریخچه-طنز-ایران/
-- درباره مستر طنز: https://mrtanz.ir/mrtanz.html/
-- تماس با مستر طنز: https://mrtanz.ir/contact/
-- تبلیغات: https://mrtanz.ir/Tabligh.html/
+- درباره مستر طنز: https://www.mrtanz.ir/about/
+- تماس با مستر طنز: https://www.mrtanz.ir/contact/
+- تبلیغات: https://www.mrtanz.ir/advertise/
 
 ## زبان و قالب
 - زبان اصلی: فارسی (fa)
@@ -23,7 +23,7 @@
 - مقاله طنز مدرن ایران در گذر زمان: https://www.mrtanz.ir/articles/طنز-مدرن-ایران-در-گذر-زمان/
 
 ## رسانه رسمی
-- وب‌سایت: https://mrtanz.ir
+- وب‌سایت: https://www.mrtanz.ir
 - یوتیوب: https://youtube.com/iraniandiaspora
 - اینستاگرام: https://www.instagram.com/y22.ir
 - فیسبوک: https://www.facebook.com/share/1EtBzLyYWt/

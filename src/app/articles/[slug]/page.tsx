@@ -78,10 +78,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
+      logo: { "@type": "ImageObject", url: new URL(siteConfig.ogImage, siteConfig.url).toString() },
     },
     datePublished: article.publishedAt,
     ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
-    ...(article.image ? { image: new URL(article.image, siteConfig.url).toString() } : {}),
+    image: new URL(article.image || siteConfig.ogImage, siteConfig.url).toString(),
+    articleSection: article.category,
+    keywords: article.tags,
+    wordCount: article.sections?.flatMap((section) => [...section.paragraphs, ...(section.subsections ?? []).flatMap((subsection) => subsection.paragraphs)]).join(" ").split(/\\s+/).filter(Boolean).length,
+    isAccessibleForFree: true,
     inLanguage: siteConfig.language,
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -99,6 +104,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     })),
   } : null;
 
+  const relatedArticles = articles.filter((candidate) => candidate.id !== article.id)
+    .map((candidate) => ({ article: candidate, relevance: candidate.tags.filter((tag) => article.tags.includes(tag)).length }))
+    .sort((a, b) => b.relevance - a.relevance).slice(0, 3);
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -112,7 +121,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   return (
     <div className="container-main py-8 md:py-12">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 mb-6 text-sm">
+      <nav aria-label="مسیر صفحه" className="flex items-center gap-2 mb-6 text-sm">
         <Link href="/" className="text-text-muted hover:text-accent-primary transition-colors">
           خانه
         </Link>
@@ -150,8 +159,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {section.subsections?.map((subsection) => (
                 <div key={subsection.heading} className="mt-5">
                   <h3 className="text-lg sm:text-xl font-bold text-text-primary mb-2">{subsection.heading}</h3>
-                  {subsection.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex} className="mb-3">{paragraph}</p>)}
-                  {subsection.bullets?.length ? <ul className="list-disc pr-6 space-y-2 mb-4">{subsection.bullets.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+                  {subsection.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex} className="mb-3">{renderInlineLinks(paragraph)}</p>)}
+                  {subsection.bullets?.length ? <ul className="list-disc pr-6 space-y-2 mb-4">{subsection.bullets.map((item) => <li key={item}>{renderInlineLinks(item)}</li>)}</ul> : null}
                 </div>
               ))}
             </section>
@@ -214,14 +223,30 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </div>
       </article>
 
+      {relatedArticles.length > 0 ? (
+        <section className="mb-8 rounded-2xl border border-border bg-white p-5 sm:p-7" aria-labelledby="related-articles-heading">
+          <h2 id="related-articles-heading" className="mb-4 text-xl font-extrabold text-text-primary">مطالب مرتبط برای مطالعه بیشتر</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {relatedArticles.map(({ article: related }) => (
+              <Link key={related.id} href={`/articles/${related.slug}/`} className="rounded-xl border border-border p-4 transition-colors hover:border-accent-primary">
+                <span className="mb-2 block text-xs font-semibold text-accent-primary">{related.category}</span>
+                <span className="mb-2 block font-bold text-text-primary">{related.title}</span>
+                <span className="block text-sm leading-7 text-text-secondary">{related.excerpt}</span>
+              </Link>
+            ))}
+          </div>
+          <Link href="/articles/" className="mt-4 inline-flex text-sm font-bold text-accent-primary hover:underline">مشاهده همه مقاله‌های مستر طنز</Link>
+        </section>
+      ) : null}
+
       {/* JSON-LD Structured Data for Article */}
       <script type="application/ld+json">
-        {JSON.stringify(articleJsonLd, null, 2)}
+        {JSON.stringify(articleJsonLd).replace(/</g, "\\u003c")}
       </script>
       <script type="application/ld+json">
-        {JSON.stringify(breadcrumbJsonLd, null, 2)}
+        {JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c")}
       </script>
-      {faqJsonLd ? <script type="application/ld+json">{JSON.stringify(faqJsonLd, null, 2)}</script> : null}
+      {faqJsonLd ? <script type="application/ld+json">{JSON.stringify(faqJsonLd).replace(/</g, "\\u003c")}</script> : null}
     </div>
   );
 }
