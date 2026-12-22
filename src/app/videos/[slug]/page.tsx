@@ -49,6 +49,28 @@ export default async function VideoPage({ params }: VideoPageProps) {
 
   const relatedVideos = getRelatedVideos(video);
   const playlist = video.playlistId ? getPlaylistBySlug(video.playlistId) : null;
+  const pageUrl = `${siteConfig.url}/videos/${video.slug}/`;
+  const videoJsonLd = video.youtubeId && video.thumbnail ? {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: [new URL(video.thumbnail, siteConfig.url).toString()],
+    ...(video.publishedAt ? { uploadDate: video.publishedAt } : {}),
+    embedUrl: `https://www.youtube.com/embed/${video.youtubeId}`,
+    url: pageUrl,
+    inLanguage: siteConfig.language,
+    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+  } : null;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "ویدیوها", item: `${siteConfig.url}/videos/` },
+      { "@type": "ListItem", position: 3, name: video.title, item: pageUrl },
+    ],
+  };
 
   return (
     <div className="container-main py-8 md:py-12">
@@ -214,6 +236,8 @@ export default async function VideoPage({ params }: VideoPageProps) {
           </div>
         </div>
       </div>
+      {videoJsonLd ? <script type="application/ld+json">{JSON.stringify(videoJsonLd).replace(/</g, "\\u003c")}</script> : null}
+      <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c")}</script>
     </div>
   );
 }
