@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${siteConfig.url}/digikala.html/`,
   },
+  robots: { index: false, follow: true },
   openGraph: {
     title: "حمایت از مستر طنز با خرید از دیجی‌کالا",
     description:
