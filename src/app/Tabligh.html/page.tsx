@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig, contactInfo } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "تبلیغات در مستر طنز",
+  title: "تبلیغات",
   description:
     "سفارش تبلیغات و اسپانسری در مستر طنز — ساخت کلیپ و ترانه تبلیغاتی برای برند شما. تبلیغات در ویدیوها و کلیپ‌های طنز",
   alternates: {
