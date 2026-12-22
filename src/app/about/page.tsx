@@ -3,7 +3,7 @@ import { siteConfig } from "@/data/site";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "درباره مستر طنز",
+  title: "درباره ما",
   description:
     "درباره مستر طنز — سایت خنده، سرگرمی و استندآپ کمدی برای ایرانیان داخل و خارج از کشور",
   alternates: {
