@@ -11,7 +11,8 @@ export const siteConfig = {
 };
 
 export const youtubeConfig = {
-  channelUrl: "https://youtube.com/@iraniandiaspora",
+  channelUrl: "https://youtube.com/playlist?list=PLLvRCj3YSoGMQ_4CO1dpQ12djpU1vudQt",
+  comedyPlaylistUrl: "https://www.youtube.com/playlist?list=PLLvRCj3YSoGMQ_4CO1dpQ12djpU1vudQt",
   channelId: "UCiraniandiaspora",
   subscribeUrl: "https://youtube.com/@iraniandiaspora?sub_confirmation=1",
 };

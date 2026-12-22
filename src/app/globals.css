@@ -54,23 +54,10 @@ img { max-width: 100%; }
 @media (max-width: 767px) { body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); } }
 
 
-/* Elegant seasonal Yalda greeting */
-@media (max-width: 767px) {
-  .yalda-greeting {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    min-height: 30px;
-    gap: 5px;
-    padding: 2px 7px;
-  }
-  .yalda-message { font-size: 11px; }
-  .yalda-flame { font-size: 11px; }
-}
+/* Seasonal greeting in the header: centered between the brand and navigation. */
 .yalda-greeting {
   display: inline-flex;
-  flex: 0 1 auto;
+  min-width: 0;
   min-height: 34px;
   align-items: center;
   justify-content: center;
@@ -84,7 +71,7 @@ img { max-width: 100%; }
 }
 .yalda-message {
   font-family: "Vazirmatn", Tahoma, sans-serif;
-  font-size: clamp(11px, 1.4vw, 14px);
+  font-size: clamp(10px, 1.2vw, 14px);
   font-weight: 800;
   line-height: 1.6;
   color: #713322;
@@ -102,9 +89,41 @@ img { max-width: 100%; }
   from { transform: translateY(1px) scale(.88) rotate(-8deg); opacity: .72; }
   to { transform: translateY(-2px) scale(1.13) rotate(8deg); opacity: 1; }
 }
-@media (max-width: 380px) {
-  .yalda-greeting { gap: 4px; padding-inline: 6px; }
+@media (max-width: 767px) {
+  .yalda-greeting { min-height: 29px; gap: 4px; padding: 2px 6px; }
   .yalda-message { font-size: 10px; }
+  .yalda-flame { font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .yalda-greeting { gap: 3px; padding-inline: 4px; }
+  .yalda-message { font-size: 9px; }
+  .yalda-flame { font-size: 9px; }
+}
+
+/* Rotating Persian humor and happiness quotes on every page. */
+.quote-ticker {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border-bottom: 1px solid rgba(20, 118, 126, .12);
+  background: linear-gradient(90deg, #f0fbfa, #fffaf0 50%, #f0fbfa);
+  color: #244b52;
+  text-align: center;
+}
+.quote-ticker-text {
+  margin: 0;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  font-size: clamp(11px, 1.25vw, 14px);
+  font-weight: 700;
+  line-height: 1.8;
+}
+.quote-ticker-mark { color: #c17a32; font-family: Georgia, serif; font-size: 19px; line-height: 1; }
+@media (max-width: 380px) {
+  .quote-ticker { min-height: 38px; gap: 6px; padding-inline: 8px; }
+  .quote-ticker-text { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .yalda-flame { animation: none; }

@@ -8,12 +8,12 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
-      <div className="container-main relative flex min-h-14 items-center justify-between gap-3 md:min-h-[68px]">
+      <div className="container-main grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 md:min-h-[68px] md:grid-cols-[auto_minmax(180px,1fr)_auto] md:gap-5">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="مستر طنز، صفحه اصلی">
           <img src="/mrtanz-logo.svg" alt="" width="40" height="40" className="h-9 w-9" />
           <span className="text-xl font-black text-brand-lapis">مستر <span className="text-brand-teal">طنز</span></span>
         </Link>
-        <div className="yalda-greeting" role="note" aria-label="تبریک شب یلدا">
+        <div className="yalda-greeting justify-self-center" role="note" aria-label="تبریک شب یلدا">
           <span className="yalda-flame yalda-flame-start" aria-hidden="true">✦</span>
           <span className="yalda-message">یلدا خجسته باد</span>
           <span className="yalda-flame yalda-flame-end" aria-hidden="true">✦</span>
