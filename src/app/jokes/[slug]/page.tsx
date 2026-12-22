@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: JokePageProps): Promise<Metad
   const collection = getJokeCollectionBySlug(slug);
 
   if (collection) {
-    const title = `${collection.title} | مستر طنز`;
+    const title = collection.title;
     return {
       title,
       description: collection.description,
@@ -52,10 +52,10 @@ export async function generateMetadata({ params }: JokePageProps): Promise<Metad
   }
 
   const joke = getJokeBySlug(decodeURIComponent(slug));
-  if (!joke) return { title: "جوک پیدا نشد | مستر طنز" };
+  if (!joke) return { title: "جوک پیدا نشد" };
 
   return {
-    title: `${joke.title} | جوک فارسی | مستر طنز`,
+    title: `${joke.title} | جوک فارسی`,
     description: joke.content.length > 150 ? `${joke.content.substring(0, 147)}...` : joke.content,
     alternates: { canonical: `${siteConfig.url}/jokes/${joke.slug}/` },
   };
