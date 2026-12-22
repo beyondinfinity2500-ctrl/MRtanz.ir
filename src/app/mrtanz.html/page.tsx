@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "درباره مستر طنز — سایت خنده، سرگرمی و استندآپ کمدی برای ایرانیان داخل و خارج از کشور. اهمیت خنده و شادی برای سلامت جسم و روح.",
   alternates: {
-    canonical: `${siteConfig.url}/mrtanz.html/`,
+    canonical: `${siteConfig.url}/about/`,
   },
   openGraph: {
     title: "درباره مستر طنز",
