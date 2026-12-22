@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "درباره مستر طنز",
+  title: "درباره ما",
   description:
     "درباره مستر طنز — سایت خنده، سرگرمی و استندآپ کمدی برای ایرانیان داخل و خارج از کشور. اهمیت خنده و شادی برای سلامت جسم و روح.",
   alternates: {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description:
       "درباره مستر طنز — سایت خنده، سرگرمی و استندآپ کمدی برای ایرانیان داخل و خارج از کشور",
     type: "website",
-    url: `${siteConfig.url}/mrtanz.html/`,
+    url: `${siteConfig.url}/about/`,
   },
 };
 
