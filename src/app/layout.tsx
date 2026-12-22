@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website", locale: siteConfig.locale, url: siteConfig.url, siteName: siteConfig.name,
     title: "مستر طنز | کلیپ طنز، استندآپ کمدی و جوک فارسی",
     description: "تماشای کلیپ‌های طنز فارسی، استندآپ کمدی، دوبله‌های خنده‌دار و خواندن مجموعه جوک‌های کوتاه در مستر طنز.",
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "مستر طنز؛ کلیپ طنز و سرگرمی فارسی" }],
+    images: [{ url: siteConfig.ogImage, alt: "مستر طنز؛ کلیپ طنز و سرگرمی فارسی" }],
   },
   twitter: {
     card: "summary_large_image", title: "مستر طنز | کلیپ طنز، استندآپ کمدی و جوک فارسی",
