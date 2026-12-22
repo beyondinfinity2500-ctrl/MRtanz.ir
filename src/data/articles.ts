@@ -249,7 +249,7 @@ export const articles: Article[] = [
       "علی‌اکبر دهخدا"
     ],
     "featured": true,
-    "image": "/mrtanz-logo.svg",
+
     "cta": {
       "label": "مطالعه مقاله",
       "href": "/articles/تاریخچه-طنز-ایران/"
@@ -389,7 +389,8 @@ export const articles: Article[] = [
     category: "ادبیات",
     tags: ["طنز حافظ", "طنز حافظ در ادبیات فارسی", "حافظ", "رندی حافظ", "کنایه در شعر حافظ", "نقد ریاکاری", "طنز در شعر فارسی"],
     featured: false,
-    image: "/images/article-mojarrebe-hafez.jpg",
+    image: "/images/tanz-hafez.svg",
+    imageAlt: "تصویر شاخص طنز حافظ در ادبیات فارسی؛ دیوان حافظ، گل و نقش‌ونگار ایرانی",
     cta: {
       label: "بیشتر بخوان",
       href: "/articles/طنز-حافظ-در-ادبیات-فارسی/",
@@ -510,7 +511,8 @@ export const articles: Article[] = [
     category: "فرهنگ و جامعه",
     tags: ["طنز مدرن ایران", "طنز مدرن ایران در گذر زمان", "تاریخ طنز معاصر", "طنز مطبوعاتی", "طنز تلویزیونی", "استندآپ کمدی ایران", "طنز شبکه‌های اجتماعی"],
     featured: true,
-    image: "/images/article-title-be-zaman.jpg",
+    image: "/images/tanz-modern-iran.svg",
+    imageAlt: "تصویر شاخص طنز مدرن ایران؛ روزنامه، تلویزیون و اجرای استندآپ کمدی",
     cta: {
       label: "بیشتر بخوان",
       href: "/articles/طنز-مدرن-ایران-در-گذر-زمان/",
