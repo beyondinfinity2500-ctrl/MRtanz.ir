@@ -20,11 +20,27 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     return { title: "مقاله یافت نشد | مستر طنز" };
   }
 
+  const imageUrl = new URL(article.image || siteConfig.ogImage, siteConfig.url).toString();
   return {
     title: article.title,
     description: article.excerpt,
+    keywords: article.tags,
     alternates: {
       canonical: `${siteConfig.url}/articles/${article.slug}/`,
+    },
+    openGraph: {
+      type: "article",
+      locale: siteConfig.locale,
+      url: `${siteConfig.url}/articles/${article.slug}/`,
+      title: article.title,
+      description: article.excerpt,
+      images: [{ url: imageUrl, alt: article.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: [{ url: imageUrl, alt: article.title }],
     },
   };
 }
@@ -42,6 +58,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
+    author: {
+      "@type": "Organization",
+      name: "تحریریه مستر طنز",
+      url: siteConfig.url,
+    },
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
@@ -55,6 +76,26 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       "@type": "WebPage",
       "@id": `${siteConfig.url}/articles/${article.slug}/`,
     },
+  };
+
+  const faqJsonLd = article.faqs?.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: article.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  } : null;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "مقالات", item: `${siteConfig.url}/articles/` },
+      { "@type": "ListItem", position: 3, name: article.title, item: `${siteConfig.url}/articles/${article.slug}/` },
+    ],
   };
 
   return (
@@ -89,11 +130,36 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <span className="text-xs text-text-muted">{article.publishedAt ? new Date(article.publishedAt).toLocaleDateString("fa-IR") : ""}</span>
         </div>
 
-        <div className="mb-6 space-y-4 text-text-secondary text-lg leading-relaxed">
-          {article.content.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+        <div className="mb-6 space-y-6 text-text-secondary text-base sm:text-lg leading-9">
+          {article.sections?.length ? article.sections.map((section, index) => (
+            <section key={section.heading} aria-labelledby={`article-section-${index}`}>
+              <h2 id={`article-section-${index}`} className="text-xl sm:text-2xl font-extrabold text-text-primary mb-3">{section.heading}</h2>
+              {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex} className="mb-3">{paragraph}</p>)}
+              {section.bullets?.length ? <ul className="list-disc pr-6 space-y-2 mb-4">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+              {section.subsections?.map((subsection) => (
+                <div key={subsection.heading} className="mt-5">
+                  <h3 className="text-lg sm:text-xl font-bold text-text-primary mb-2">{subsection.heading}</h3>
+                  {subsection.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex} className="mb-3">{paragraph}</p>)}
+                  {subsection.bullets?.length ? <ul className="list-disc pr-6 space-y-2 mb-4">{subsection.bullets.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+                </div>
+              ))}
+            </section>
+          )) : article.content.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </div>
+
+        {article.faqs?.length ? (
+          <section className="mt-10 border-t border-border pt-7" aria-labelledby="article-faq-heading">
+            <h2 id="article-faq-heading" className="text-xl sm:text-2xl font-extrabold text-text-primary mb-5">پرسش‌های متداول درباره تاریخچه طنز ایران</h2>
+            <div className="space-y-5">
+              {article.faqs.map((faq) => (
+                <div key={faq.question}>
+                  <h3 className="font-bold text-text-primary mb-2">{faq.question}</h3>
+                  <p className="text-text-secondary leading-8">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* Share */}
         <div className="flex flex-wrap gap-2 mb-6">
@@ -141,6 +207,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <script type="application/ld+json">
         {JSON.stringify(articleJsonLd, null, 2)}
       </script>
+      <script type="application/ld+json">
+        {JSON.stringify(breadcrumbJsonLd, null, 2)}
+      </script>
+      {faqJsonLd ? <script type="application/ld+json">{JSON.stringify(faqJsonLd, null, 2)}</script> : null}
     </div>
   );
 }
