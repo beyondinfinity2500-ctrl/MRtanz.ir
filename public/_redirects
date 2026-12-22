@@ -2,6 +2,9 @@
 /Namayesh.html / 302
 /mrtanz.xml /sitemap.xml 301
 
+# Removed AI-generated article
+/articles/sher-e-shaft/ /articles/ 301
+
 # Joke redirects (Finglish → Persian)
 /jokes/parastoo-ha-parvaz-mikonan/ /jokes/جوک-پرستوها-پرواز/ 301
 /jokes/namakdon-soorakh-dare/ /jokes/جوک-نمکدون-سوراخ/ 301
