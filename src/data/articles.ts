@@ -239,7 +239,7 @@ export const articles: Article[] = [
       "علی‌اکبر دهخدا"
     ],
     "featured": true,
-    "image": "/og-default.png",
+    "image": "/mrtanz-logo.svg",
     "cta": {
       "label": "مطالعه مقاله",
       "href": "/articles/tarikhche-tanz-iran/"
