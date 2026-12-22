@@ -5,8 +5,8 @@ import Link from "next/link";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "مقالات و نوشته‌ها",
-  description: "مقالات و نوشته‌های آموزنده و سرگرم‌کننده از مستر طنز",
+  title: "مقالات طنز و تاریخچه طنز ایران",
+  description: "مقالات مستر طنز درباره تاریخچه طنز ایران، طنزپردازان ایرانی، طنز حافظ، طنز مدرن و فرهنگ کمدی فارسی.",
   alternates: {
     canonical: `${siteConfig.url}/articles/`,
   },
@@ -26,9 +26,9 @@ export default function ArticlesPage() {
           </svg>
           <span className="text-text-primary text-sm font-medium">مقالات و نوشته‌ها</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary mb-3">مقالات و نوشته‌ها</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary mb-3">مقالات طنز، تاریخچه طنز ایران و طنزپردازان ایرانی</h1>
         <p className="text-text-secondary text-sm sm:text-base max-w-2xl">
-          مقالات و نوشته‌های آموزنده و سرگرم‌کننده از مستر طنز
+          در این بخش، مقاله‌های مستر طنز درباره تاریخچه طنز ایران، چهره‌های اثرگذار ادبیات طنز فارسی، طنز حافظ و جریان طنز مدرن را می‌خوانید.
         </p>
 
         {/* Articles Grid */}
