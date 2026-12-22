@@ -3,7 +3,7 @@ import type { Article } from "./types";
 export const articles: Article[] = [
   {
     "id": "4",
-    "slug": "tarikhche-tanz-iran",
+    "slug": "تاریخچه-طنز-ایران",
     "title": "تاریخچه طنز ایران و بهترین طنزپردازان ایرانی؛ از ادبیات کهن تا طنز معاصر",
     "excerpt": "تاریخچه طنز ایران را از ریشه‌های شوخ‌طبعی و هجو در متون کهن تا عبید زاکانی، حافظ، سعدی، دهخدا، طنز مطبوعاتی و کمدی معاصر مرور می‌کنیم؛ همراه با معرفی چهره‌های اثرگذار، آثار شاخص و منابع پژوهشی.",
     "content": "",
@@ -242,7 +242,7 @@ export const articles: Article[] = [
     "image": "/mrtanz-logo.svg",
     "cta": {
       "label": "مطالعه مقاله",
-      "href": "/articles/tarikhche-tanz-iran/"
+      "href": "/articles/تاریخچه-طنز-ایران/"
     }
   },
   {
