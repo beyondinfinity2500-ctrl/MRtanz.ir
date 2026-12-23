@@ -273,3 +273,7 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu-panel { animation: none; }
 }
+
+.bottom-nav-link { color: #53627a; }
+.bottom-nav-link.is-active { color: #087d83; background: linear-gradient(180deg,rgba(14,124,134,.08),transparent); }
+.bottom-nav-link.is-active span:first-child { transform: translateY(-1px); }
