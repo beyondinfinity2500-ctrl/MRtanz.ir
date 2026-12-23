@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function ArticlesPage() {
+  const orderedArticles = [...articles].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+
   return (
     <div className="container-main py-8 md:py-12">
       {/* Header */}
@@ -33,7 +35,7 @@ export default function ArticlesPage() {
 
         {/* Articles Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {articles.map((article) => (
+          {orderedArticles.map((article) => (
             <ArticleCard key={article.id} article={article} />
           ))}
         </div>
