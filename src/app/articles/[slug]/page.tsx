@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { articles } from "@/data/articles";
-import { siteConfig } from "@/data/site";
+import { siteConfig, contactInfo } from "@/data/site";
 
 function renderInlineLinks(value: string) {
   return value.split(/(<a href="[^"]+">.*?<\/a>)/g).map((part, index) => {
@@ -180,6 +180,38 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 </div>
               ))}
             </div>
+          </section>
+        ) : null}
+
+        {article.slug === "youtube-comedy-video-sponsorship" ? (
+          <section className="my-8 rounded-2xl border-2 border-green-600/25 bg-gradient-to-br from-green-50 to-white p-5 sm:p-7" aria-labelledby="sponsorship-contact-heading">
+            <h2 id="sponsorship-contact-heading" className="mb-3 text-xl sm:text-2xl font-extrabold text-text-primary">
+              برای درخواست اسپانسری و تبلیغات چطور تماس بگیرید؟
+            </h2>
+            <p className="mb-4 text-sm sm:text-base leading-8 text-text-secondary">
+              برای دریافت شرایط همکاری، معرفی برند یا رزرو جایگاه تبلیغاتی در کلیپ‌های مستر طنز، مستقیماً در واتساپ پیام بدهید. لطفاً نام برند، زمینه فعالیت، لینک وب‌سایت یا صفحه اجتماعی، محصول یا خدمت موردنظر و توضیح کوتاهی درباره کمپین را ارسال کنید.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href={`https://wa.me/${contactInfo.whatsapp.replace(/^0/, "98")}?text=${encodeURIComponent("سلام، برای اسپانسری و تبلیغات در کلیپ‌های مستر طنز درخواست همکاری دارم. لطفاً شرایط و جزئیات را ارسال کنید.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-green-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-green-700"
+              >
+                ارسال درخواست همکاری در واتساپ
+              </a>
+              <a
+                href={contactInfo.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-pink-500/30 bg-white px-5 py-3 text-sm font-bold text-pink-700 hover:bg-pink-50"
+              >
+                پیام در اینستاگرام
+              </a>
+            </div>
+            <p className="mt-3 text-xs leading-6 text-text-muted">
+              واتساپ: ۰۹۱۲ ۰۲۳ ۳۳۶۵ · اینستاگرام: @y22.ir
+            </p>
           </section>
         ) : null}
 
