@@ -54,6 +54,7 @@ export function Header() {
   const quote = humorQuotes[quoteIndex];
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
       <div className="container-main header-main">
         <Link href="/" className="header-brand" aria-label="مستر طنز، صفحه اصلی">
@@ -81,6 +82,7 @@ export function Header() {
         <span className="quote-ticker-source">{quote.source}</span>
         <span className="quote-ticker-mark" aria-hidden="true">❞</span>
       </div>
+    </header>
       {mobileMenuOpen && (
         <div className="mobile-menu-layer md:hidden">
           <button type="button" className="mobile-menu-backdrop" aria-label="بستن منو" onClick={() => setMobileMenuOpen(false)} />
@@ -109,6 +111,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
