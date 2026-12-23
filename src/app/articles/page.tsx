@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 
 export default function ArticlesPage() {
   const orderedArticles = [...articles].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+  const sponsorArticle = articles.find((article) => article.slug === "youtube-comedy-video-sponsorship");
+  const remainingArticles = orderedArticles.filter((article) => article.slug !== "youtube-comedy-video-sponsorship");
 
   return (
     <div className="container-main py-8 md:py-12">
@@ -33,9 +35,32 @@ export default function ArticlesPage() {
           در این بخش، مقاله‌های مستر طنز درباره تاریخچه طنز ایران، چهره‌های اثرگذار ادبیات طنز فارسی، طنز حافظ و جریان طنز مدرن را می‌خوانید.
         </p>
 
-        {/* Articles Grid */}
+        {/* Explicit featured sponsorship article: kept separate from the generic card grid */}
+        {sponsorArticle && (
+          <article className="my-6 overflow-hidden rounded-2xl border-2 border-brand-teal/30 bg-gradient-to-br from-white to-[#eef7f6] p-5 shadow-sm sm:p-7">
+            <div className="mb-3 inline-flex rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-extrabold text-brand-teal">
+              مقاله ویژه همکاری تبلیغاتی
+            </div>
+            <h2 className="mb-3 text-xl font-extrabold leading-9 text-text-primary sm:text-2xl">
+              <Link href={`/articles/${sponsorArticle.slug}/`} className="hover:text-brand-teal">
+                {sponsorArticle.title}
+              </Link>
+            </h2>
+            <p className="mb-4 max-w-3xl text-sm leading-8 text-text-secondary sm:text-base">
+              {sponsorArticle.excerpt}
+            </p>
+            <Link
+              href={`/articles/${sponsorArticle.slug}/`}
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-teal px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-teal/90"
+            >
+              مطالعه مقاله و جزئیات همکاری
+            </Link>
+          </article>
+        )}
+
+        {/* Remaining articles */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {orderedArticles.map((article) => (
+          {remainingArticles.map((article) => (
             <ArticleCard key={article.id} article={article} />
           ))}
         </div>
