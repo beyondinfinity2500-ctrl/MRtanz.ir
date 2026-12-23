@@ -107,9 +107,9 @@ export function ArticleCard({ article, className }: { article: Article; classNam
           </Link>
         )}
         {!article.image && (
-          <div className="h-48 bg-border/50 flex items-center justify-center text-text-muted">
-            هیچ تصویر پست
-          </div>
+          <Link href={`/articles/${article.slug}/`} aria-label={article.title} className="flex h-48 items-center justify-center bg-gradient-to-br from-[#eef7f6] via-white to-[#fff3df] px-6 text-center">
+            <span className="text-lg font-black leading-8 text-brand-lapis">{article.category || "مقاله مستر طنز"}</span>
+          </Link>
         )}
 
         <div className="absolute top-2 left-2 flex items-center gap-1 bg-surface/80 backdrop-blur-sm rounded-full px-2 py-1">
