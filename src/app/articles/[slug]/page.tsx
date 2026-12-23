@@ -140,7 +140,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
       {/* Article Content */}
       <article className="card p-6 sm:p-8 mb-8">
-        {article.image && article.slug !== "تاریخچه-طنز-ایران" ? <figure className="mb-6 overflow-hidden rounded-2xl border border-border bg-soft-band"><img src={article.image} alt={article.imageAlt || `تصویر شاخص مقاله ${article.title}`} width="1200" height="630" fetchPriority="high" decoding="async" className="aspect-[1200/630] w-full object-cover" /></figure> : null}
+        {article.image ? <figure className="mb-6 overflow-hidden rounded-2xl border border-border bg-soft-band"><img src={article.image} alt={article.imageAlt || `تصویر شاخص مقاله ${article.title}`} width="1200" height="630" fetchPriority="high" decoding="async" className="aspect-[1200/630] w-full object-cover" /></figure> : null}
         <h1 className="text-2xl sm:text-3xl font-extrabold text-text-primary mb-4">
           {article.title}
         </h1>
@@ -165,22 +165,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   {subsection.bullets?.length ? <ul className="list-disc pr-6 space-y-2 mb-4">{subsection.bullets.map((item) => <li key={item}>{renderInlineLinks(item)}</li>)}</ul> : null}
                 </div>
               ))}
-              {article.slug === "تاریخچه-طنز-ایران" && index === 0 && article.image ? (
-                <figure className="my-8 overflow-hidden rounded-2xl border border-border bg-soft-band shadow-sm">
-                  <img
-                    src={article.image}
-                    alt={article.imageAlt || `تصویر شاخص مقاله ${article.title}`}
-                    width="1536"
-                    height="862"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="h-auto w-full object-cover"
-                  />
-                  <figcaption className="px-4 py-3 text-center text-sm leading-7 text-text-muted">
-                    نمایی از سیر طنز ایرانی؛ از ادبیات کلاسیک و عبید زاکانی تا طنز مطبوعاتی و کمدی معاصر
-                  </figcaption>
-                </figure>
-              ) : null}
             </section>
           )) : article.content.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </div>
