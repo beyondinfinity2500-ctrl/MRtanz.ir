@@ -17,6 +17,7 @@ export const metadata = {
 const categories = getVideoCategories();
 const featuredJoke = getFeaturedJoke();
 const homeVideos = popularVideos.filter((video) => video.id !== featuredVideo?.id && Boolean(video.youtubeId || video.thumbnail)).slice(0, 4);
+const visibleArticles = [...articles].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
 
 export default function HomePage() {
   return (
@@ -122,7 +123,7 @@ export default function HomePage() {
       {articles.length > 0 && (
         <section className="container-main py-8 sm:py-10">
           <div className="mb-4 flex items-end justify-between gap-3"><div><h2 className="text-xl font-extrabold sm:text-2xl">مطالب و مقاله‌ها</h2><p className="mt-1 text-sm text-text-muted">خواندنی‌های مستر طنز</p></div><Link href="/articles/" className="text-sm font-bold text-brand-teal">همه مقاله‌ها ←</Link></div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{articles.slice(0, 3).map((article) => <ArticleCard key={article.id} article={article} />)}</div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{visibleArticles.map((article) => <ArticleCard key={article.id} article={article} />)}</div>
         </section>
       )}
 
