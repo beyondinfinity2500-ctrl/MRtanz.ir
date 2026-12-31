@@ -58,14 +58,9 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
       <div className="container-main header-main">
         <Link href="/" className="header-brand" aria-label="مستر طنز، صفحه اصلی">
-          <img src="/mrtanz-logo.svg" alt="" width="40" height="40" className="h-9 w-9" />
+          <img src="/mrtanz-logo.svg" alt="" width="40" height="40" className="header-brand-logo" />
           <span className="text-xl font-black text-brand-lapis">مستر <span className="text-brand-teal">طنز</span></span>
         </Link>
-        <div className="yalda-greeting" role="note" aria-label="تبریک شب یلدا">
-          <span className="yalda-flame" aria-hidden="true">✦</span>
-          <span className="yalda-message">یلدا خجسته باد</span>
-          <span className="yalda-flame" aria-hidden="true">✦</span>
-        </div>
         <nav className="header-desktop-nav" aria-label="منوی اصلی">
           {navigationItems.map((item) => {
             const active = isActivePath(pathname, item.href);
