@@ -58,21 +58,14 @@ img { max-width: 100%; }
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  min-height: 68px;
+  gap: 16px;
+  min-height: 86px;
 }
-.header-brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.header-brand { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.header-brand-logo { display: block; width: 62px; height: 62px; flex: 0 0 auto; object-fit: contain; }
+.header-brand > span { font-size: clamp(24px, 2vw, 29px); line-height: 1.25; letter-spacing: -.5px; }
 .header-desktop-nav { display: none; align-items: center; gap: clamp(10px, 1.5vw, 22px); white-space: nowrap; }
 .header-menu-button { display: grid; min-width: 42px; min-height: 42px; place-items: center; border-radius: 10px; color: #17244a; }
-.yalda-greeting {
-  justify-self: center; display: inline-flex; align-items: center; justify-content: center;
-  gap: 7px; min-height: 34px; padding: 3px 11px; border: 1px solid rgba(183,119,49,.24);
-  border-radius: 999px; color: #713322; background: linear-gradient(110deg,#fff8e9,#fff0d4 52%,#fff8e9);
-  white-space: nowrap;
-}
-.yalda-message { font-size: clamp(10px,1.1vw,14px); font-weight: 800; line-height: 1.6; }
-.yalda-flame { color: #d97732; font-size: 13px; animation: yalda-flicker 1.25s ease-in-out infinite alternate; }
-@keyframes yalda-flicker { from { transform: translateY(1px) scale(.88) rotate(-8deg); opacity:.72; } to { transform: translateY(-2px) scale(1.13) rotate(8deg); opacity:1; } }
 .quote-ticker {
   position: relative;
   display: flex;
@@ -108,33 +101,28 @@ img { max-width: 100%; }
 @media (min-width:768px) {
   .header-main { grid-template-columns: auto minmax(150px,1fr) auto; }
   .header-desktop-nav { display:flex; grid-column:3; grid-row:1; }
-  .yalda-greeting { grid-column:2; grid-row:1; }
   .header-menu-button { display:none; }
 }
 @media (max-width:767px) {
-  .header-main { min-height:58px; grid-template-columns:auto minmax(0,1fr) auto; gap:6px; }
-  .header-brand { grid-column:1; grid-row:1; }
-  .yalda-greeting { grid-column:2; grid-row:1; justify-self:center; }
+  .header-main { min-height:68px; grid-template-columns:auto minmax(0,1fr) auto; gap:8px; }
+  .header-brand { grid-column:1; grid-row:1; gap:8px; }
+  .header-brand-logo { width:48px; height:48px; }
+  .header-brand > span { font-size:22px; }
   .header-menu-button { grid-column:3; grid-row:1; position:relative; z-index:2; }
-  .yalda-greeting { min-height:30px; gap:4px; padding:2px 7px; }
-  .yalda-message { font-size:10px; }
-  .yalda-flame { font-size:10px; }
   .quote-ticker { min-height:58px; gap:4px 8px; padding:9px 10px; }
   .quote-ticker-text { font-size:clamp(14px,4vw,17px); line-height:1.75; }
   .quote-ticker-source { font-size:11px; }
   .quote-ticker-mark { font-size:21px; }
 }
 @media (max-width:380px) {
-  .header-brand { gap:4px; }
-  .header-brand span { font-size:16px; }
-  .yalda-greeting { gap:3px; padding-inline:4px; }
-  .yalda-message { font-size:9px; }
+  .header-brand { gap:5px; }
+  .header-brand-logo { width:42px; height:42px; }
+  .header-brand > span { font-size:19px; }
   .quote-ticker { gap:3px 6px; padding-inline:7px; }
   .quote-ticker-text { font-size:14px; }
   .quote-ticker-source { font-size:10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .yalda-flame { animation:none; }
   .quote-ticker-enter { animation:none; }
 }
 
